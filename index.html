@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fr-CA" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Laforce Mécanique | Garage de mécanique générale à Sainte-Hélène-de-Bagot</title>
+<meta name="description" content="Laforce Mécanique, garage de mécanique générale à Sainte-Hélène-de-Bagot. Freins, pneus, suspension, diagnostic et entretien. Auto de courtoisie. Réservez en ligne ou appelez au 450 381-AUTO.">
+<meta name="theme-color" content="#121110">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Familjen+Grotesk:wght@400;500;600;700&family=Ultra&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preload" as="video" href="media/v1-roue-m.mp4" type="video/mp4">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoRepair","name":"Laforce Mécanique","telephone":"+1-450-381-2886",
+"address":{"@type":"PostalAddress","streetAddress":"844, rue Paul-Lussier","addressLocality":"Sainte-Hélène-de-Bagot","addressRegion":"QC","postalCode":"J0H 1M0","addressCountry":"CA"},
+"geo":{"@type":"GeoCoordinates","latitude":45.7315101,"longitude":-72.7282333},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:30","closes":"17:30"}]}
+</script>
+<style>
+:root{--paper:#ebe6dc;--paper2:#e1dbcf;--ink:#121110;--ink2:#1b1917;--red:#e83840;--red2:#c4242c;--wine:#882a30;--gray:#77716a;--line:#cfc7b8;--cream:#fff6ef;--steel:#b9b3a9;
+--u:'Unbounded',sans-serif;--g:'Familjen Grotesk',system-ui,sans-serif;--w:'Ultra',Georgia,serif;--out:cubic-bezier(.2,.8,.2,1);--snap:cubic-bezier(.22,1,.36,1);
+--bk-bg:rgba(11,10,9,.7);--bk-line:rgba(255,246,239,.16);--bk-txt:#fff6ef;--bk-mut:#a8a195;--bk-acc:#e83840;--bk-acc-ink:#fff6ef;--bk-font:'Familjen Grotesk',sans-serif;--bk-mono:'Familjen Grotesk',sans-serif;--bk-radius:0px;--bk-hover:rgba(255,255,255,.07);--bk-field:rgba(0,0,0,.35);--bk-ring:rgba(232,56,64,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);font-family:var(--g);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{color:var(--cream);overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+img,video{display:block}
+.k{font:600 12px/1.3 var(--g);letter-spacing:.14em;text-transform:uppercase}
+.r{color:var(--red)}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--red);padding:10px 14px}.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+/* en-tête */
+.top{position:fixed;left:0;right:0;top:0;z-index:60;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3vw,44px);color:var(--cream);transition:color .4s,background .3s}
+body[data-theme=light] .top{color:var(--ink)}
+body.scrolled[data-theme=dark] .top{background:linear-gradient(180deg,rgba(11,10,9,.85),rgba(11,10,9,0))}
+.logo{display:flex;align-items:center;gap:12px}
+.wm{font:400 25px/.9 var(--w);letter-spacing:.06em;color:var(--cream);-webkit-text-stroke:1.2px var(--wine);paint-order:stroke fill;text-shadow:0 2px 0 var(--wine)}
+body[data-theme=light] .wm{color:var(--ink);-webkit-text-stroke:0;text-shadow:none}
+.wm small{display:block;font-size:11.5px;letter-spacing:.34em;margin-top:4px}
+.up{font:600 10px var(--g);letter-spacing:.18em;padding:5px 8px;border:1.5px solid currentColor;opacity:.75}
+.tnav{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px;border-radius:999px;background:var(--red);color:var(--cream);font:700 16px var(--g);border:0;cursor:pointer;white-space:nowrap;transition:transform .25s var(--out),box-shadow .25s,background .25s;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22)}
+.btn:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(232,56,64,.8),inset 0 -3px 0 rgba(0,0,0,.22)}
+.btn:active{transform:translateY(0)}
+.btn i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--cream);color:var(--red);display:grid;place-items:center;transition:transform .3s var(--out)}
+.btn:hover i{transform:rotate(-45deg)}
+.btn.ol{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.ol:hover{background:var(--cream);color:var(--ink);box-shadow:none}
+body[data-theme=light] .top .btn.ol:hover{background:var(--ink);color:var(--paper)}
+.btn.sm{height:44px;padding:0 18px;font-size:14.5px}
+/* sections */
+section{position:relative;overflow:hidden}
+.in{position:relative;z-index:2;padding:120px clamp(18px,6vw,96px) 110px}
+.full{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.media{position:absolute;inset:0;z-index:0;will-change:clip-path}
+.media>*{width:100%;height:100%;object-fit:cover}
+.media picture img{width:100%;height:100%;object-fit:cover}
+.veil{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,9,8,.9) 0%,rgba(10,9,8,.6) 46%,rgba(10,9,8,.12) 100%),linear-gradient(0deg,rgba(10,9,8,.6),transparent 40%)}
+.h2{font:900 clamp(42px,6.6vw,118px)/.94 var(--u);letter-spacing:-.05em;text-transform:uppercase}
+.h3{font:900 clamp(34px,4.6vw,76px)/.96 var(--u);letter-spacing:-.045em;text-transform:uppercase}
+.lead{font-size:clamp(17px,1.4vw,21px);line-height:1.55;max-width:560px;color:rgba(255,246,239,.86)}
+.stars{color:var(--red);letter-spacing:2px}
+.src{position:absolute;left:clamp(18px,6vw,96px);bottom:18px;z-index:3;font:500 11px var(--g);letter-spacing:.08em;text-transform:uppercase;opacity:.5}
+.ln{display:block}
+.js .rv .ln{opacity:0;transform:translateY(22px);transition:opacity .6s var(--out) calc(var(--i,0)*.05s),transform .6s var(--out) calc(var(--i,0)*.05s)}
+.js .rv.on .ln{opacity:1;transform:none}
+.js .rv h2 .ln,.js .rv h1 .ln{opacity:1;transform:translateY(108%);clip-path:inset(0 -6% 100% -6%);transition:transform .95s var(--snap) calc(.05s + var(--i,0)*.09s),clip-path .95s var(--snap) calc(.05s + var(--i,0)*.09s)}
+.js .rv.on h2 .ln,.js .rv.on h1 .ln{transform:none;clip-path:inset(-18% -6% -18% -6%)}
+/* 1 accueil */
+#c1{color:var(--cream);min-height:100svh;background:radial-gradient(62% 58% at 50% 100%,rgba(232,56,64,.3),rgba(232,56,64,.07) 55%,transparent 78%),radial-gradient(60% 50% at 14% -6%,rgba(255,246,239,.13),transparent 70%),radial-gradient(40% 40% at 96% 8%,rgba(255,246,239,.05),transparent 70%),linear-gradient(180deg,#151312,#0a0908 70%)}
+.hbg{position:absolute;inset:0;z-index:0}.hbg img{width:100%;height:100%;object-fit:cover;object-position:42% 22%}
+.hbg:after{content:"";position:absolute;inset:0;background:radial-gradient(62% 58% at 50% 100%,rgba(232,56,64,.26),rgba(232,56,64,.06) 55%,transparent 78%),linear-gradient(180deg,rgba(10,9,8,.74) 0%,rgba(10,9,8,.6) 34%,rgba(10,9,8,.86) 72%,#0a0908 100%)}
+#c1 .in{padding:104px clamp(18px,4vw,64px) 0}
+.hero-top{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.what{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;color:rgba(255,246,239,.78)}
+.what:before{content:"";width:34px;height:3px;background:var(--red)}
+#c1 h1{font:900 clamp(44px,6.1vw,104px)/.95 var(--u);letter-spacing:-.045em;text-transform:uppercase;text-shadow:0 2px 40px rgba(0,0,0,.5)}
+.side{max-width:400px;padding-bottom:8px}
+.side p{font-size:18px;line-height:1.5;margin:0 0 20px;color:rgba(255,246,239,.82)}
+.ctas{display:flex;flex-direction:column;gap:10px}
+.btn.big{position:relative;overflow:hidden;height:auto;min-height:78px;padding:14px 16px 14px 28px;justify-content:space-between;text-align:left;white-space:normal;background:linear-gradient(180deg,#f44a52,#d92a33);box-shadow:0 20px 44px -16px rgba(232,56,64,.85),inset 0 1px 0 rgba(255,255,255,.32),inset 0 -4px 0 rgba(0,0,0,.24)}
+.btn.big b{display:block;font:900 clamp(17px,1.35vw,20px)/1.1 var(--u);letter-spacing:-.03em}
+.btn.big small{display:block;font:500 13.5px/1.3 var(--g);opacity:.92;margin-top:5px}
+.btn.big i{flex:none;width:46px;height:46px;font-size:20px}
+.btn.big:before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-18deg);transition:left .7s var(--out)}
+.btn.big:hover{background:linear-gradient(180deg,#f8555d,#e0303a);transform:translateY(-3px);box-shadow:0 26px 50px -16px rgba(232,56,64,.95),inset 0 1px 0 rgba(255,255,255,.36),inset 0 -4px 0 rgba(0,0,0,.24)}
+.btn.big:hover:before{left:110%}
+.btn.big:active{transform:translateY(1px);box-shadow:0 8px 20px -10px rgba(232,56,64,.8),inset 0 2px 0 rgba(0,0,0,.2)}
+.btn.call{height:auto;min-height:64px;padding:10px 24px;justify-content:flex-start;gap:16px;text-align:left;background:rgba(10,9,8,.5);box-shadow:inset 0 0 0 1.5px rgba(255,246,239,.5)}
+.btn.call>span>b{display:block;font:700 17px/1.15 var(--g)}
+.btn.call .open b{font:inherit;font-weight:700}
+.btn.call .open{margin:0 0 3px;font-size:13px;white-space:nowrap}
+.btn.call:hover .open,.btn.call:hover .open b{color:inherit}
+.trust{display:flex;align-items:center;gap:8px;margin-top:16px;font:500 14px var(--g);color:rgba(255,246,239,.75)}
+.trust b{color:var(--cream);font-weight:700}.trust .stars{color:var(--red);letter-spacing:1px}
+.open{display:block;margin-top:16px;font:600 13.5px var(--g);color:rgba(255,246,239,.6)}
+.open b{color:var(--cream)}.open b.yes{color:#5fd08a}.open b.no{color:#ff7a80}
+.gw{position:absolute;z-index:1;left:50%;bottom:var(--strip,73px);width:var(--gw,900px);aspect-ratio:1200/620;transform:translateX(-50%);pointer-events:none;margin-bottom:-2px}
+.gw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:var(--cream)}
+.gw .face{position:absolute;inset:0;z-index:-1}
+.hwin{position:absolute;left:16.667%;top:32.26%;width:66.667%;aspect-ratio:1;object-fit:cover;border-radius:50%;clip-path:inset(0 0 50% 0);background:#000}
+.ndl{transform-origin:600px 600px;transform:rotate(-76.5deg);transition:transform .25s ease-out}
+.ndl.sweep{transition:transform .8s cubic-bezier(.3,1.3,.4,1)}
+.rpm{position:absolute;z-index:2;left:clamp(18px,3vw,44px);bottom:calc(var(--strip,73px) + 22px);color:var(--cream)}
+.rpm .k{opacity:.6;font-size:10.5px}
+.rpm b{display:block;font:900 46px/1 var(--u);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.strip{position:absolute;left:0;right:0;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);background:#0b0a09;color:var(--cream);border-top:1px solid rgba(255,246,239,.16)}
+.strip div{padding:16px clamp(16px,2vw,28px);border-right:1px solid rgba(255,246,239,.1)}.strip div:last-child{border:0}
+.strip .k{color:#8d867b;font-size:11px}
+.strip b{display:block;font:700 17px var(--u);letter-spacing:-.02em;margin-top:5px}.strip b .stars{font-size:14px}
+/* bande services */
+.band{position:relative;z-index:4;background:var(--red);color:var(--cream);overflow:hidden;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.band .trk{display:flex;width:max-content;will-change:transform;padding:15px 0}
+.band span{font:900 clamp(22px,2.6vw,40px)/1 var(--u);letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center}
+.band span:after{content:"";width:.5em;height:.5em;margin:0 .7em;background:var(--ink);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+/* 2 craintes */
+#c2{background:#0b0a09}
+#c2 .media video{filter:saturate(.55) brightness(.62)}
+.ask{display:block;margin-bottom:16px;color:rgba(255,246,239,.7)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:38px}
+.chips button{position:relative;overflow:hidden;height:46px;padding:0 18px;border-radius:999px;border:0;background:rgba(11,10,9,.55);box-shadow:inset 0 0 0 1.5px rgba(255,246,239,.3);font:600 15px var(--g);cursor:pointer;transition:background .2s,box-shadow .2s,transform .2s var(--out)}
+.chips button:hover{box-shadow:inset 0 0 0 1.5px var(--cream);transform:translateY(-2px)}
+.chips button[aria-pressed=true]{background:var(--red);box-shadow:none}
+.chips button:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,246,239,.9);transform:scaleX(0);transform-origin:0 50%}
+.chips.auto button[aria-pressed=true]:after{animation:chp 6s linear forwards}
+.chips.hold button:after{animation-play-state:paused!important}
+@keyframes chp{to{transform:scaleX(1)}}
+.ans{font:900 clamp(46px,8.4vw,160px)/1.09 var(--u);letter-spacing:-.055em;text-transform:uppercase;min-height:3.3em}
+.ans .ln{overflow:hidden;padding-top:.16em;margin-top:-.16em}
+.ans .ln i{display:block;font-style:normal;transform:translateY(105%)}
+.ans.go .ln i{transform:none;transition:transform .7s var(--snap) calc(var(--i,0)*.08s)}
+.proof{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:28px;align-items:start;margin-top:40px;max-width:min(1240px,calc(100% - 200px));min-height:163px}
+.rating{display:flex;align-items:center;gap:14px;padding-right:8px}
+.rating b{font:900 54px/1 var(--u);letter-spacing:-.05em}
+.rating span{font-size:14px;line-height:1.35;opacity:.85}
+.proof figure{border-top:2px solid var(--red);padding-top:14px;transition:opacity .35s,transform .35s var(--out)}
+.proof.sw figure{opacity:0;transform:translateY(10px)}
+.proof blockquote{font:500 clamp(15px,1.15vw,18px)/1.45 var(--g)}
+.proof figcaption{font-size:13px;opacity:.65;margin-top:10px}
+/* 3 services + roue */
+#c3{background:radial-gradient(70% 90% at 82% 50%,#262220 0%,#121110 62%)}
+#c3 .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:4vw;align-items:center;min-height:100svh;padding-top:110px;padding-bottom:90px}
+.svc{margin-top:30px;border-top:1px solid rgba(255,246,239,.22)}
+.svc a{display:grid;grid-template-columns:54px 1fr auto;gap:16px;align-items:center;padding:17px 0;border-bottom:1px solid rgba(255,246,239,.22);transition:padding .3s var(--out),color .25s}
+.svc a:hover{padding-left:12px;color:var(--red)}
+.svc em{font:900 17px var(--u);font-style:normal;color:var(--red)}
+.svc strong{font:900 clamp(24px,2.25vw,36px)/1.05 var(--u);letter-spacing:-.03em;display:block}
+.svc small{font-size:16.5px;color:rgba(255,246,239,.78);display:block;margin-top:7px;line-height:1.35}
+.svc a:hover small{color:var(--cream)}
+.svc .go{width:48px;height:48px;font-size:19px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(255,246,239,.3);transition:background .25s,transform .3s var(--out)}
+.svc a:hover .go{background:var(--red);color:var(--cream);box-shadow:none;transform:rotate(-45deg)}
+.fine{font-size:13px;color:rgba(255,246,239,.55);margin-top:14px}
+.wheel{position:absolute;z-index:1;right:-16vw;top:50%;width:min(92vh,62vw);aspect-ratio:1;transform:translateY(calc(-50% + var(--wy,0px)));pointer-events:none}
+.wheel svg{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.wheel .cal{transform:rotate(155deg);transition:transform .14s}
+.wheel .heat{position:absolute;inset:0;border-radius:50%;opacity:0;mix-blend-mode:screen;background:radial-gradient(circle closest-side,transparent 29%,rgba(255,70,10,.85) 33%,rgba(255,150,45,.95) 46%,rgba(255,80,20,.75) 57%,transparent 60.5%)}
+.wheel canvas{position:absolute;left:-25%;top:-25%;width:150%;height:150%;z-index:2}
+.wheel:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,246,239,.1),transparent 45%),radial-gradient(circle at 70% 85%,rgba(0,0,0,.5),transparent 55%)}
+/* 4 mathieu */
+#c4 .veil{background:linear-gradient(90deg,rgba(10,9,8,.94) 0%,rgba(10,9,8,.8) 46%,rgba(10,9,8,.1) 82%),linear-gradient(0deg,rgba(10,9,8,.55),transparent 40%)}
+.quote{border-left:3px solid var(--red);padding:4px 0 4px 20px;max-width:560px;margin-top:26px}
+.quote p{font:500 clamp(18px,1.6vw,24px)/1.45 var(--g)}
+.quote cite{display:block;font-style:normal;margin-top:10px;opacity:.7}
+/* 5 reel */
+#c5{background:#0b0a09}
+.tri{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.tri video{width:100%;height:100%;object-fit:cover;filter:saturate(.75) contrast(1.06)}
+#c5 .veil{background:linear-gradient(90deg,rgba(10,9,8,.72) 0%,rgba(10,9,8,.3) 55%,rgba(10,9,8,.05) 100%),linear-gradient(0deg,rgba(10,9,8,.6),transparent 45%)}
+/* 6 courtoisie */
+#c6 .media img{object-position:50% 55%}
+.revs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:760px;margin-top:30px}
+.rev{padding:16px 0;border-top:2px solid var(--red)}
+.rev p{font-size:16px;line-height:1.45}
+.rev cite{display:block;font-style:normal;font-size:13px;opacity:.65;margin-top:8px}
+/* 7 atelier */
+.mos{position:absolute;inset:0;display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;background:var(--ink)}
+.mos figure{overflow:hidden}.mos figure:first-child{grid-row:span 2}
+.mos img{width:100%;height:100%;object-fit:cover}
+#c7 .veil{background:linear-gradient(90deg,rgba(10,9,8,.9) 0%,rgba(10,9,8,.55) 38%,rgba(10,9,8,.05) 70%)}
+/* 8 réserver */
+#c8{background:radial-gradient(90% 70% at 12% 20%,#2a0c0e 0%,#121110 60%);overflow:visible}
+#c8 .in{padding:120px clamp(18px,5vw,84px) 40px}
+.b-wrap{display:grid;grid-template-columns:minmax(280px,.72fr) minmax(0,1.28fr);gap:clamp(28px,4vw,64px);align-items:start}
+.b-side{position:sticky;top:96px}
+.b-side .lead{margin:18px 0 0}
+.b-dial{position:relative;width:min(100%,360px,46svh);aspect-ratio:1;margin-top:18px}
+.b-read{position:absolute;left:50%;top:63%;transform:translate(-50%,-50%);text-align:center}
+.b-read b{display:block;font:900 clamp(36px,3.4vw,56px)/1 var(--u);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.b-read small{display:block;margin-top:8px;font:700 11.5px var(--g);letter-spacing:.12em;text-transform:uppercase;color:var(--red);white-space:nowrap}
+.dl{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dl .face{fill:#151312;stroke:rgba(255,246,239,.1);stroke-width:2}
+.dl .trk{fill:none;stroke:rgba(255,246,239,.12);stroke-width:6}
+.dl .red{fill:none;stroke:var(--red);stroke-width:20}
+.dl .fill{fill:none;stroke:var(--cream);stroke-width:6;stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset .75s cubic-bezier(.3,1.3,.4,1),stroke .3s}
+.dl .tk line{stroke:rgba(255,246,239,.62)}.dl .tk line.rd{stroke:#ff8a8e}
+.dl .tk text{fill:rgba(255,246,239,.88);font:900 50px var(--u)}.dl .tk text.rd{fill:var(--red)}
+.dl .nd{transform-origin:500px 500px;transform:rotate(-135deg);transition:transform .75s cubic-bezier(.3,1.35,.4,1)}
+.dl .nd path{fill:var(--red)}.dl .hub{fill:#1a1817;stroke:rgba(255,246,239,.22);stroke-width:3}.dl .hub2{fill:var(--red)}
+.hot .dl .fill{stroke:var(--red)}
+.b-dial.boom{animation:boom .6s var(--out)}@keyframes boom{30%{transform:scale(1.05)}}
+.info{display:grid;grid-template-columns:1.2fr 1fr;margin-top:56px;border:1px solid var(--bk-line);background:rgba(11,10,9,.6)}
+#map{min-height:280px;background:#222}
+#map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.7) brightness(.85) contrast(.95)}
+.leaflet-container{font-family:var(--g)}
+.pin{width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid var(--cream)}
+.info .pad{padding:24px 26px;display:flex;flex-direction:column;gap:14px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:15px}.info dt{color:var(--bk-mut)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--bk-mut);padding:16px 22px;border-top:1px solid var(--bk-line)}
+.foot a{text-decoration:underline}
+/* mini compteur + points + barre mobile + grain */
+.mini{position:fixed;z-index:55;right:clamp(12px,4vw,64px);bottom:22px;display:flex;align-items:center;gap:12px;pointer-events:none;opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s var(--out)}
+.mini.show{opacity:1;transform:none}
+.mini b{display:block;font:900 34px/1 var(--u);letter-spacing:-.04em;text-align:right;font-variant-numeric:tabular-nums}
+.mini small{display:block;font:600 11px var(--g);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-top:4px;text-align:right}
+.mini-d{position:relative;width:104px;aspect-ratio:1}.mini-d .tk text{display:none}.mini-d .nd,.mini-d .fill{transition-duration:.25s}
+.dots{position:fixed;z-index:57;right:clamp(14px,2vw,28px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;color:var(--cream);transition:color .4s}
+body[data-theme=light] .dots{color:var(--ink)}
+.dots button{width:34px;height:22px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;position:relative}
+.dots button:before{content:"";height:2px;width:14px;background:currentColor;opacity:.4;transition:all .4s var(--out)}
+.dots button.on:before{width:30px;opacity:1;background:var(--red)}
+.dots button span{position:absolute;right:42px;white-space:nowrap;font:600 11px var(--g);letter-spacing:.12em;text-transform:uppercase;opacity:0;transform:translateX(6px);transition:all .3s}
+.dots button:hover span,.dots button:focus-visible span{opacity:.9;transform:none}
+.mbar{display:none}
+.grain{position:fixed;inset:0;z-index:58;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.no-js .mini,.no-js .dots{display:none}
+@media (max-width:860px){
+  .top{height:62px}.wm{font-size:20px}.wm small{font-size:9.5px}
+  .up,.tnav .ol,.dots,.mini,.rpm{display:none}
+  .btn.sm{height:40px;padding:0 16px}
+  .in{padding:92px 18px 96px}
+  .full{justify-content:flex-end}
+  .veil,#c4 .veil,#c5 .veil,#c7 .veil{background:linear-gradient(0deg,rgba(10,9,8,.95) 0%,rgba(10,9,8,.74) 52%,rgba(10,9,8,.25) 100%)}
+  #c1{min-height:0}#c1 .in{padding:82px 18px 0}
+  .hero-top{grid-template-columns:1fr;gap:14px}
+  .what{font-size:10.5px;margin-bottom:12px}.what:before{width:22px}
+  #c1 h1{font-size:clamp(36px,11vw,60px)}
+  .side p{font-size:16px;margin-bottom:16px}
+  .btn{height:54px}
+  .gw{position:relative;left:auto;bottom:auto;transform:none;width:128vw;margin:22px 0 -2px -14vw}
+  .strip{position:relative;grid-template-columns:1fr 1fr}
+  .strip div{padding:10px 14px;border-bottom:1px solid #333}
+  .strip b{font-size:12px}.strip .k{font-size:9px}.strip b .stars{font-size:10px;letter-spacing:0}
+  .band .trk{padding:11px 0}
+  .chips{gap:6px;margin-bottom:24px}.chips button{height:42px;padding:0 14px;font-size:14px}
+  .ans{font-size:clamp(34px,10vw,56px);min-height:4.7em}
+  .proof{grid-template-columns:1fr;gap:14px;margin-top:24px;max-width:none;min-height:262px;align-content:start}
+  .proof figure:nth-of-type(n+3){display:none}
+  .rating b{font-size:40px}
+  #c3 .in{display:block;min-height:0;padding-top:64vw}
+  .wheel{right:-26vw;top:-34vw;width:112vw;transform:translateY(var(--wy,0px))}
+  .svc a{padding:15px 0;grid-template-columns:34px 1fr auto;gap:12px}.svc strong{font-size:22px}.svc small{font-size:14.5px}.svc em{font-size:14px}.svc .go{width:42px;height:42px}
+  .tri{grid-template-columns:1fr 1fr}.tri video:nth-child(3){display:none}
+  .revs{grid-template-columns:1fr;gap:4px;margin-top:18px}.rev:nth-child(n+3){display:none}
+  .mos{grid-template-columns:1fr 1fr;grid-template-rows:1.3fr 1fr 1fr}.mos figure:first-child{grid-row:auto;grid-column:span 2}
+  #c8 .in{padding:84px 16px 96px}
+  .b-wrap{display:block}.b-side{display:contents}
+  .b-dial{position:sticky;top:62px;z-index:6;width:auto;aspect-ratio:auto;height:88px;margin:16px -16px;background:#141211;border-bottom:1px solid rgba(255,246,239,.1);display:flex;align-items:center;gap:14px;padding:4px 16px}
+  .b-dial .dl{position:relative;width:80px;height:80px;flex:none}.b-dial .tk text{display:none}
+  .b-read{position:static;transform:none;text-align:left}.b-read b{font-size:30px}.b-read small{margin-top:3px}
+  .info{display:block;margin:30px -16px 0}#map{height:240px;min-height:0}
+  .src{bottom:auto;top:74px}
+  .mbar{position:fixed;z-index:59;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0b0a09;border-top:1px solid rgba(255,246,239,.14);transform:translateY(110%);transition:transform .35s var(--out)}
+  .mbar.show{transform:none}
+  .mbar .btn{height:50px;justify-content:center;font-size:15px}
+}
+@media (max-height:760px) and (min-width:861px){#c1 h1{font-size:clamp(40px,5vw,78px)}.svc a{padding:11px 0}.ans{font-size:clamp(46px,7vw,120px)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:0s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body data-theme="dark">
+<a class="skip" href="#c8">Aller à la réservation</a>
+<header class="top">
+  <a class="logo" href="#c1" data-go="c1" aria-label="Laforce Mécanique, retour au début"><span class="wm">LAFORCE<small>MÉCANIQUE</small></span><span class="up">ATELIER UNI-PRO</span></a>
+  <div class="tnav"><a class="btn ol sm" href="tel:+14503812886">450 381-AUTO</a><a class="btn sm" href="#c8" data-go="c8">Rendez-vous</a></div>
+</header>
+<main>
+<section class="rv on" id="c1" data-rpm="0.8" data-label="Accueil">
+  <div class="hbg" aria-hidden="true"><picture><source media="(max-width:860px)" srcset="media/facade-flou-m.jpg"><img src="media/facade-flou.jpg" alt="" fetchpriority="high"></picture></div>
+  <div class="in">
+    <div class="hero-top">
+      <div>
+        <span class="k what ln">Garage de mécanique générale · Sainte-Hélène-de-Bagot</span>
+        <h1><span class="ln">La force,</span><span class="ln">c’est notre</span><span class="ln r">savoir-faire.</span></h1>
+      </div>
+      <div class="side">
+        <p class="ln">Freins, pneus, suspension, diagnostic, entretien. Ici, c’est Mathieu, le proprio, qui regarde votre auto. Il répare ce qui doit l’être, pas plus. Et vous repartez avec une auto de courtoisie.</p>
+        <div class="ctas ln"><a class="btn big" href="#c8" data-go="c8"><span><b>Prendre rendez-vous</b><small>Service, jour, heure. Mathieu vous rappelle.</small></span><i>→</i></a><a class="btn ol call" href="tel:+14503812886"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><small class="open" id="open">Lundi au vendredi, 7 h 30 à 17 h 30</small><b>Appeler le 450 381-AUTO</b></span></a></div>
+        <span class="trust ln"><span class="stars" aria-hidden="true">★★★★★</span><b>4,9 sur 5</b> · 58 avis Google</span>
+      </div>
+    </div>
+  </div>
+  <div class="rpm" aria-hidden="true"><span class="k">tr/min × 1000</span><b id="rpmN">0.8</b></div>
+  <div class="gw" id="gw" aria-hidden="true">
+    <video class="hwin" muted playsinline loop autoplay preload="auto" poster="media/v1-roue-m.jpg" src="media/v1-roue-m.mp4"></video>
+    <svg viewBox="0 0 1200 620"><defs>
+      <linearGradient id="bz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4efe6"/><stop offset=".22" stop-color="#8d877e"/><stop offset=".45" stop-color="#3a3632"/><stop offset=".62" stop-color="#b9b3a9"/><stop offset=".8" stop-color="#4a4541"/><stop offset="1" stop-color="#1d1b19"/></linearGradient>
+      <radialGradient id="fc" gradientUnits="userSpaceOnUse" cx="600" cy="600" r="566"><stop offset="0" stop-color="#211e1c"/><stop offset=".72" stop-color="#151312"/><stop offset="1" stop-color="#070606"/></radialGradient>
+      <radialGradient id="vg" gradientUnits="userSpaceOnUse" cx="600" cy="600" r="402"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+      <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <filter id="rg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter></defs>
+    <path d="M34 600A566 566 0 0 1 1166 600L1002 600A402 402 0 0 0 198 600Z" fill="url(#fc)"/>
+    <path d="M21 600A579 579 0 0 1 1179 600" fill="none" stroke="url(#bz)" stroke-width="26"/><path d="M8 600A592 592 0 0 1 1192 600" fill="none" stroke="rgba(255,246,239,.28)" stroke-width="1.5"/><path d="M34 600A566 566 0 0 1 1166 600" fill="none" stroke="#050505" stroke-width="3"/>
+    <path d="M970.6 218.2A540 540 0 0 1 1140 600" fill="none" stroke="#e83840" stroke-width="64" opacity=".55" filter="url(#rg)"/>
+    <path d="M60 600A540 540 0 0 1 1140 600" fill="none" stroke="rgba(255,246,239,.35)" stroke-width="1.5"/><path d="M970.6 218.2A540 540 0 0 1 1140 600" fill="none" stroke="#e83840" stroke-width="44"/><g id="tk"></g>
+    <path d="M198 600A402 402 0 0 1 1002 600Z" fill="url(#vg)"/><path d="M198 600A402 402 0 0 1 1002 600Z" fill="url(#gl)"/>
+    <path d="M196 600A404 404 0 0 1 1004 600" fill="none" stroke="url(#bz)" stroke-width="8"/><path d="M204 600A396 396 0 0 1 996 600" fill="none" stroke="#050505" stroke-width="3"/>
+    <g class="ndl" id="ndl"><path d="M584 600L600 96 616 600z" fill="#e83840" opacity=".22"/><path d="M594 600L600 104 606 600z" fill="#ff4a53"/><path d="M600 600L600 104 606 600z" fill="#c4242c"/><circle cx="600" cy="600" r="42" fill="url(#bz)"/><circle cx="600" cy="600" r="33" fill="#0d0c0b"/><circle cx="600" cy="600" r="10" fill="#e83840"/></g></svg>
+  </div>
+  <div class="strip">
+    <div><span class="k">Avis Google</span><b><span class="stars">★★★★★</span> 4,9 · 58 avis</b></div>
+    <div><span class="k">Heures</span><b>Lun–ven 7 h 30–17 h 30</b></div>
+    <div><span class="k">Pendant les travaux</span><b>Auto de courtoisie</b></div>
+    <div><span class="k">Adresse</span><b>844, rue Paul-Lussier</b></div>
+  </div>
+</section>
+<div class="band" aria-hidden="true"><div class="trk" id="trk"></div></div>
+
+<section class="rv" id="c2" data-rpm="1.8" data-label="Confiance">
+  <div class="media" data-fx="iris"><video muted playsinline loop preload="metadata" poster="media/v5-douilles.jpg" data-src="media/v5-douilles.mp4" data-src-m="media/v5-douilles-m.mp4"></video></div>
+  <div class="veil"></div>
+  <div class="in full">
+    <span class="k ask ln">Au garage, qu’est-ce qui vous inquiète le plus?</span>
+    <div class="chips ln" id="chips" role="group" aria-label="Choisissez une inquiétude">
+      <button type="button" data-f="qui" aria-pressed="true">Ne pas savoir à qui je parle</button>
+      <button type="button" data-f="superflu" aria-pressed="false">Payer pour du superflu</button>
+      <button type="button" data-f="pied" aria-pressed="false">Rester à pied</button>
+      <button type="button" data-f="delai" aria-pressed="false">Attendre longtemps</button>
+      <button type="button" data-f="prix" aria-pressed="false">Payer trop cher</button>
+    </div>
+    <h2 class="ans go" id="ans" aria-live="polite"><span class="ln"><i>Vous parlez</i></span><span class="ln"><i>au proprio.</i></span><span class="ln r" style="font-size:.7em"><i>Pas à un comptoir.</i></span></h2>
+    <div class="proof ln" id="proof">
+      <div class="rating"><b>4,9</b><span><span class="stars">★★★★★</span><br>58 avis Google</span></div>
+      <figure><blockquote>« Très bon service courtois et honnête, son propriétaire Mathieu Laforce est super sympathique, je vous le recommande. »</blockquote><figcaption>Serge P. · avis Google</figcaption></figure>
+      <figure><blockquote>« Super bon service, proprio très sympa qui connaît bien sa job! Je recommande à 100 %. »</blockquote><figcaption>Na N. · avis Google</figcaption></figure>
+      <figure><blockquote>« Meilleur mécano pour vos autos! Attentif, propose des solutions et un survol général des prochains problèmes ou choses à changer pour prévenir. »</blockquote><figcaption>Vincent L. · avis Google</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="rv" id="c3" data-rpm="2.9" data-label="Services">
+  <div class="wheel" id="wheel" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <span class="k ln" style="margin-bottom:18px;color:rgba(255,246,239,.7)">Ce qu’on fait</span>
+      <h2 class="h3" style="font-size:clamp(30px,3.8vw,62px)"><span class="ln">Dites-nous</span><span class="ln">ce que <span class="r">ça fait.</span></span></h2>
+      <div class="svc">
+        <a class="ln" href="#c8" data-go="c8" data-book="freins"><em>01</em><span><strong>Freins</strong><small>« Ça grince quand je freine. » Plaquettes, disques, étriers.</small></span><span class="go">→</span></a>
+        <a class="ln" href="#c8" data-go="c8" data-book="susp"><em>02</em><span><strong>Suspension et direction</strong><small>« Ça cogne dans les bosses. » Amortisseurs, rotules, biellettes.</small></span><span class="go">→</span></a>
+        <a class="ln" href="#c8" data-go="c8" data-book="pneus"><em>03</em><span><strong>Pneus</strong><small>« Ça vibre à 100 km/h. » Vente, pose, équilibrage, azote.</small></span><span class="go">→</span></a>
+        <a class="ln" href="#c8" data-go="c8" data-book="diag"><em>04</em><span><strong>Diagnostic</strong><small>« Le voyant est allumé. » On lit les codes et on vous explique.</small></span><span class="go">→</span></a>
+        <a class="ln" href="#c8" data-go="c8" data-book="entretien"><em>05</em><span><strong>Entretien et vidange</strong><small>Changement d’huile, mise au point, préventif.</small></span><span class="go">→</span></a>
+        <a class="ln" href="#c8" data-go="c8" data-book="moteur"><em>06</em><span><strong>Moteur et embrayage</strong><small>Refroidissement, échappement, petite soudure.</small></span><span class="go">→</span></a>
+      </div>
+      <p class="fine ln">Touchez un service pour réserver. Mathieu confirme la vraie cause une fois l’auto sur le pont.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rv" id="c4" data-rpm="3.9" data-label="Mathieu">
+  <div class="media" data-fx="frame"><picture><source media="(max-width:860px)" srcset="media/vrai-g09-m.jpg"><img src="media/vrai-g09.jpg" alt="Auto lettrée Laforce Mécanique sur un pont de l’atelier" loading="lazy"></picture></div>
+  <div class="veil"></div>
+  <div class="in full">
+    <span class="k ln" style="margin-bottom:20px">Mathieu Laforce · propriétaire et mécanicien</span>
+    <h2 class="h2"><span class="ln">Le proprio</span><span class="ln">est sous</span><span class="ln r">le capot.</span></h2>
+    <p class="lead ln" style="margin-top:24px">Pas de comptoir entre vous et celui qui répare. Mathieu regarde votre auto, vous dit franchement ce qu’il voit, puis il s’y met. Vous savez ce qui presse et ce qui peut attendre.</p>
+    <div class="quote ln"><p>« Le propriétaire a pris de son temps pour regarder ma voiture malgré son horaire chargé. »</p><cite>François G., avis Google</cite></div>
+  </div>
+</section>
+
+<section class="rv" id="c5" data-rpm="4.8" data-label="Le métier">
+  <div class="media" data-fx="frame"><div class="tri">
+    <video muted playsinline loop preload="metadata" poster="media/t1-cliquet.jpg" data-src="media/t1-cliquet.mp4"></video>
+    <video muted playsinline loop preload="metadata" poster="media/t2-moteur.jpg" data-src="media/t2-moteur.mp4"></video>
+    <video muted playsinline loop preload="metadata" poster="media/t3-coffre.jpg" data-src="media/t3-coffre.mp4"></video>
+  </div></div>
+  <div class="veil"></div><span class="src">Images d’ambiance</span>
+  <div class="in full">
+    <span class="k ln" style="margin-bottom:20px">De la vidange au gros travail</span>
+    <h2 class="h2" style="font-size:clamp(40px,6vw,108px)"><span class="ln">Savoir où serrer,</span><span class="ln">ça s’apprend</span><span class="ln r">dans le cambouis.</span></h2>
+    <p class="lead ln" style="margin-top:24px">Votre auto est entre les mains de quelqu’un qui fait ça tous les jours, et qui vous en parle sans jargon.</p>
+  </div>
+</section>
+
+<section class="rv" id="c6" data-rpm="5.7" data-label="Courtoisie">
+  <div class="media" data-fx="frame"><img src="media/courtoisie.jpg" alt="Auto de courtoisie lettrée Laforce Mécanique" loading="lazy"></div>
+  <div class="veil"></div>
+  <div class="in full">
+    <span class="k ln" style="margin-bottom:20px">Auto de courtoisie</span>
+    <h2 class="h2" style="font-size:clamp(40px,5.4vw,96px)"><span class="ln">Votre auto</span><span class="ln">reste ici?</span><span class="ln r">Prenez la nôtre.</span></h2>
+    <div class="revs">
+      <div class="rev ln"><p>« J’ai pu emprunter une voiture de courtoisie pour dépanner, merci pour tout! »</p><cite>Rébecca J., avis Google</cite></div>
+      <div class="rev ln"><p>« Très satisfait de leur travail, rendez-vous rapide et auto de courtoisie. »</p><cite>Lionel B., avis Google</cite></div>
+    </div>
+  </div>
+</section>
+
+<section class="rv" id="c7" data-rpm="6.6" data-label="L’atelier">
+  <div class="mos media" data-fx="frame">
+    <figure><img src="media/atelier-ponts.jpg" alt="L’atelier de Laforce Mécanique avec ses deux ponts élévateurs bleus" loading="lazy"></figure>
+    <figure><img src="media/enseigne.jpg" alt="Enseigne Uni-Pro Laforce Mécanique, 450-381-AUTO" loading="lazy" style="object-position:50% 20%"></figure>
+    <figure><img src="media/courtoisie-3.jpg" alt="Auto lettrée Laforce Mécanique dans l’atelier" loading="lazy"></figure>
+    <figure><img src="media/facade.jpg" alt="Façade du garage au 844, rue Paul-Lussier" loading="lazy"></figure>
+    <figure><img src="media/porte-844.jpg" alt="Porte d’entrée du 844, rue Paul-Lussier" loading="lazy" style="object-position:50% 30%"></figure>
+  </div>
+  <div class="veil"></div><span class="src">Photos réelles de l’atelier</span>
+  <div class="in full">
+    <span class="k ln" style="margin-bottom:18px">Sainte-Hélène-de-Bagot</span>
+    <h2 class="h2"><span class="ln">844,</span><span class="ln">rue Paul-</span><span class="ln r">Lussier.</span></h2>
+    <div class="quote ln"><p>« Excellent, propre, professionnel et tout est en ordre. »</p><cite>Robert D., avis Google</cite></div>
+  </div>
+</section>
+
+<section class="rv" id="c8" data-rpm="7.6" data-label="Rendez-vous">
+  <div class="in">
+    <div class="b-wrap">
+      <aside class="b-side">
+        <span class="k ln" style="color:rgba(255,246,239,.7)">Prendre rendez-vous</span>
+        <h2 class="h3" style="margin-top:14px"><span class="ln">On vous garde</span><span class="ln r">une place?</span></h2>
+        <p class="lead ln">Service, journée, heure. Mathieu vous rappelle pour confirmer.</p>
+        <div class="b-dial" id="bDial" aria-hidden="true"><div class="b-read"><b id="bN">0.8</b><small id="bL">Au neutre</small></div></div>
+      </aside>
+      <div class="ln" data-lf-book></div>
+    </div>
+    <div class="info ln">
+      <div id="map" role="img" aria-label="Carte : Laforce Mécanique, 844, rue Paul-Lussier, Sainte-Hélène-de-Bagot"></div>
+      <div class="pad">
+        <span class="k" style="color:var(--bk-mut)">Le garage</span>
+        <dl><dt>Adresse</dt><dd>844, rue Paul-Lussier<br>Sainte-Hélène-de-Bagot (Québec) J0H 1M0</dd>
+        <dt>Téléphone</dt><dd><a href="tel:+14503812886">450 381-AUTO (2886)</a></dd>
+        <dt>Heures</dt><dd>Lundi au vendredi<br>7 h 30 à 17 h 30</dd></dl>
+        <div class="acts"><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&destination=45.7315101,-72.7282333" target="_blank" rel="noopener">Itinéraire <i>→</i></a><a class="btn ol sm" href="tel:+14503812886">Appeler</a></div>
+      </div>
+      <div class="foot"><span>© 2026 Laforce Mécanique · atelier membre Uni-Pro</span><a href="politique-confidentialite.html">Politique de confidentialité</a><span>Site : EMD Média</span></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="mini" id="mini" aria-hidden="true"><div><b id="miniN">0.8</b><small id="miniL">Accueil</small></div><div class="mini-d" id="miniD"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<nav class="dots" id="dots" aria-label="Sections"></nav>
+<div class="mbar" id="mbar"><a class="btn ol" href="tel:+14503812886">Appeler</a><a class="btn" href="#c8" data-go="c8">Prendre rendez-vous</a></div>
+<script>
+window.LF_CONFIG={
+  note:'Démo · plages simulées',
+  hours:['7:30','8:30','9:30','10:30','13:00','14:00','15:00','16:00'],
+  services:[{id:'freins',n:'Freins',t:'Ça grince, ça vibre ou ça freine mal.',d:90},{id:'susp',n:'Suspension et direction',t:'Ça cogne dans les bosses, ça tire d’un côté.',d:90},{id:'pneus',n:'Pneus',t:'Pose, changement de saison, équilibrage.',d:45},{id:'diag',n:'Diagnostic',t:'Un voyant allumé ou un bruit bizarre.',d:60},{id:'entretien',n:'Entretien et vidange',t:'Changement d’huile, mise au point.',d:45},{id:'moteur',n:'Moteur et embrayage',t:'Surchauffe, embrayage, échappement.',d:120},{id:'autre',n:'Autre chose, ou pas certain',t:'Dites-le à Mathieu, il regarde avec vous.',d:60}]
+};
+</script>
+<script src="reservation.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script>
+(()=>{
+if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)scrollTo(0,0);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s);
+const ALL=[...document.querySelectorAll('section[data-label]')],B=$('#c8'),HERO=$('#c1');
+const mob=()=>innerWidth<=860,clamp=v=>Math.max(0,Math.min(1,v)),lerp=(a,b,t)=>a+(b-a)*t,wait=ms=>new Promise(r=>setTimeout(r,ms));
+ALL.forEach(s=>s.querySelectorAll('.ln').forEach((l,i)=>l.style.setProperty('--i',i)));
+
+/* ---- compteur de l'accueil ---- */
+let h='';for(let i=0;i<=80;i++){const a=Math.PI-(i/80)*Math.PI,big=i%10===0,mid=i%5===0,r1=big?470:mid?490:505;
+ h+=`<line x1="${600+r1*Math.cos(a)}" y1="${600-r1*Math.sin(a)}" x2="${600+528*Math.cos(a)}" y2="${600-528*Math.sin(a)}" stroke="${i>=60?'#fff6ef':'currentColor'}" stroke-width="${big?5:mid?3:1.5}"/>`;
+ if(big)h+=`<text x="${600+425*Math.cos(a)}" y="${600-425*Math.sin(a)+16}" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="44" fill="${i>=60?'#e83840':'currentColor'}">${i/10}</text>`}
+$('#tk').innerHTML=h;
+const ND=$('#ndl'),rpmN=$('#rpmN'),GW=$('#gw');let sweeping=!RM;
+const hSet=v=>{ND.style.transform=`rotate(${-90+v/8*180}deg)`};
+function countTo(el,to,ms=700){const from=parseFloat(el.textContent)||0,t0=performance.now();(function f(now){const p=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=(from+(to-from)*e).toFixed(1);if(p<1)requestAnimationFrame(f)})(t0)}
+function place(){if(mob()){HERO.style.removeProperty('--gw');return}
+  const strip=HERO.querySelector('.strip').offsetHeight,topB=HERO.querySelector('.hero-top').getBoundingClientRect().bottom+scrollY;
+  const avail=HERO.offsetHeight-strip-topB-14;HERO.style.setProperty('--strip',strip+'px');
+  HERO.style.setProperty('--gw',Math.max(340,Math.min(innerWidth*.94,1180,avail*1200/620))+'px')}
+(async()=>{if(RM){hSet(.8);return}ND.classList.add('sweep');hSet(0);await wait(500);hSet(8);countTo(rpmN,8,750);await wait(850);hSet(.8);countTo(rpmN,.8,800);await wait(850);ND.classList.remove('sweep');sweeping=false})();
+
+/* ---- ouvert / fermé (horaire régulier) ---- */
+(()=>{const el=$('#open');try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),m=(+p.hour%24)*60+ +p.minute,wk=d>=1&&d<=5;
+  if(wk&&m>=450&&m<1050)el.innerHTML='<b class="yes">Ouvert en ce moment</b> · jusqu’à 17 h 30';
+  else{const nx=wk&&m<450?'aujourd’hui':(d>=1&&d<=4)?'demain':'lundi';el.innerHTML=`<b class="no">Fermé en ce moment</b> · ouvre ${nx} à 7 h 30`}}catch(e){}})();
+
+/* ---- bande des services ---- */
+const TRK=$('#trk'),W=['Freins','Pneus','Suspension','Diagnostic','Entretien','Moteur','Auto de courtoisie'];
+TRK.innerHTML=(W.map(w=>`<span>${w}</span>`).join('')).repeat(6);let trkW=0;
+
+/* ---- compteur rond réutilisable ---- */
+function dial(host){const ang=v=>(-135+v/8*270)*Math.PI/180,P=(v,r)=>[500+r*Math.sin(ang(v)),500-r*Math.cos(ang(v))];
+  const arc=(a,b,r)=>{const[x0,y0]=P(a,r),[x1,y1]=P(b,r);return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${(b-a)*270/8>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`};
+  let t='';for(let i=0;i<=80;i++){const v=i/10,big=i%10===0,mid=i%5===0,rd=v>=6,[x1,y1]=P(v,big?392:mid?410:422),[x2,y2]=P(v,438);
+    t+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke-width="${big?6:mid?3.5:1.8}" class="${rd?'rd':''}"/>`;
+    if(big){const[x,y]=P(v,335);t+=`<text x="${x.toFixed(1)}" y="${(y+18).toFixed(1)}" text-anchor="middle" class="${rd?'rd':''}">${v}</text>`}}
+  host.insertAdjacentHTML('afterbegin',`<svg class="dl" viewBox="0 0 1000 1000"><circle class="face" cx="500" cy="500" r="486"/><path class="trk" d="${arc(0,8,456)}"/><path class="red" d="${arc(6,8,456)}"/><path class="fill" pathLength="1000" d="${arc(0,8,466)}"/><g class="tk">${t}</g><g class="nd"><path d="M491 500L500 104 509 500z"/><circle class="hub" cx="500" cy="500" r="48"/><circle class="hub2" cx="500" cy="500" r="14"/></g></svg>`);
+  const nd=host.querySelector('.nd'),fl=host.querySelector('.fill');
+  return{set(v){nd.style.transform=`rotate(${-135+v/8*270}deg)`;fl.style.strokeDashoffset=1000-1000*v/8;host.classList.toggle('hot',v>=6)}}}
+const MD=dial($('#miniD')),MINI=$('#mini'),miniN=$('#miniN'),miniL=$('#miniL');
+
+/* ---- réservation : chaque réponse fait monter l'aiguille ---- */
+const BD=$('#bDial'),BG=dial(BD),bN=$('#bN'),bL=$('#bL');
+const STEP=[[.8,'Au neutre'],[2.6,'Service choisi'],[4.3,'Journée choisie'],[5.8,'Heure choisie'],[7,'Prêt à confirmer'],[8,'C’est réservé!']];let bStep=-1;
+function bSet(k){if(k===bStep)return;bStep=k;BG.set(STEP[k][0]);countTo(bN,STEP[k][0]);bL.textContent=STEP[k][1];if(k===5&&!RM){BD.classList.remove('boom');void BD.offsetWidth;BD.classList.add('boom')}}
+document.addEventListener('lfstep',e=>bSet(e.detail.step));bSet(0);
+
+/* ---- la roue ---- */
+(()=>{const C=(r,a)=>[500+r*Math.cos(a),500+r*Math.sin(a)],pt=(r,a)=>C(r,a).map(n=>n.toFixed(1)).join(' ');
+  let holes='';for(let i=0;i<36;i++){const[x,y]=C(180+(i%3)*42,i*Math.PI/18);holes+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7.5" fill="#2b2826"/>`}
+  let vanes='';for(let i=0;i<48;i++){const a=i*Math.PI/24;vanes+=`<path d="M${pt(160,a)}L${pt(298,a+.05)}" stroke="rgba(0,0,0,.12)" stroke-width="2"/>`}
+  const back=`<svg viewBox="0 0 1000 1000"><defs><radialGradient id="dg" r="50%"><stop offset=".45" stop-color="#6a655e"/><stop offset=".8" stop-color="#8f8980"/><stop offset="1" stop-color="#5a554f"/></radialGradient><path id="sw" d="M500 108a392 392 0 1 1-.1 0"/></defs>
+    <circle cx="500" cy="500" r="496" fill="#0c0b0a"/><circle cx="500" cy="500" r="478" fill="none" stroke="#1f1c1a" stroke-width="30" stroke-dasharray="21 9"/><circle cx="500" cy="500" r="455" fill="none" stroke="#080707" stroke-width="5"/>
+    <circle cx="500" cy="500" r="430" fill="none" stroke="#24211f" stroke-width="2"/><circle cx="500" cy="500" r="356" fill="none" stroke="#24211f" stroke-width="2"/>
+    <text font-family="Unbounded" font-weight="900" font-size="42" fill="#4a4540" letter-spacing="5"><textPath href="#sw" textLength="1170">LAFORCE MÉCANIQUE · 450 381-AUTO ·</textPath><textPath href="#sw" startOffset="50%" textLength="1170">LAFORCE MÉCANIQUE · 450 381-AUTO ·</textPath></text>
+    <circle cx="500" cy="500" r="300" fill="url(#dg)"/>${vanes}${holes}<circle cx="500" cy="500" r="300" fill="none" stroke="#3d3935" stroke-width="4"/><circle cx="500" cy="500" r="150" fill="#3a3632"/></svg>`;
+  const a0=-.62,a1=.62,cal=`<svg class="cal" viewBox="0 0 1000 1000"><path d="M${pt(322,a0)}A322 322 0 0 1 ${pt(322,a1)}L${pt(206,a1)}A206 206 0 0 0 ${pt(206,a0)}Z" fill="#e83840" stroke="#8c1d23" stroke-width="5"/><path d="M${pt(300,a0+.1)}A300 300 0 0 1 ${pt(300,a1-.1)}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="5"/>
+    <circle cx="${C(264,-.42)[0]}" cy="${C(264,-.42)[1]}" r="13" fill="#8c1d23"/><circle cx="${C(264,.42)[0]}" cy="${C(264,.42)[1]}" r="13" fill="#8c1d23"/><text x="764" y="514" text-anchor="middle" transform="rotate(90 764 500)" font-family="Ultra" font-size="34" fill="#fff6ef" letter-spacing="3">LAFORCE</text></svg>`;
+  let sp='',nuts='';for(let k=0;k<5;k++){const a=k*Math.PI*2/5-Math.PI/2;
+    for(const o of [-.19,.19])sp+=`<path d="M${pt(84,a+o-.2)}L${pt(316,a+o-.035)}L${pt(316,a+o+.035)}L${pt(84,a+o+.2)}Z" fill="url(#st)" stroke="#5d5852" stroke-width="2"/>`;
+    const b=a+Math.PI/5,[nx,ny]=C(62,b);let hex='';for(let q=0;q<6;q++){const[x,y]=[nx+15*Math.cos(q*Math.PI/3+b),ny+15*Math.sin(q*Math.PI/3+b)];hex+=(q?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+    nuts+=`<path d="${hex}Z" fill="#ece7dd" stroke="#55504a" stroke-width="2"/><circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="6" fill="#77716a"/>`}
+  const rim=`<svg viewBox="0 0 1000 1000"><defs><linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4dfd5"/><stop offset=".5" stop-color="#a39d93"/><stop offset="1" stop-color="#716b63"/></linearGradient></defs>
+    <circle cx="500" cy="500" r="332" fill="none" stroke="url(#st)" stroke-width="38"/><circle cx="500" cy="500" r="351" fill="none" stroke="#4d4843" stroke-width="3"/><circle cx="500" cy="500" r="313" fill="none" stroke="#5d5852" stroke-width="3"/>
+    ${sp}<circle cx="500" cy="500" r="100" fill="url(#st)" stroke="#5d5852" stroke-width="3"/>${nuts}<circle cx="500" cy="500" r="36" fill="#121110" stroke="#e83840" stroke-width="4"/><text x="500" y="514" text-anchor="middle" font-family="Ultra" font-size="38" fill="#fff6ef">L</text></svg>`;
+  $('#wheel').innerHTML=back+'<div class="heat"></div>'+cal+rim+'<canvas></canvas>'})();
+const WB=$('#wheel'),WH=[...WB.querySelectorAll('svg')],C3=$('#c3');
+
+/* ---- la roue réagit au service (survol, toucher, arrivée dans la section) ---- */
+const HEAT=WB.querySelector('.heat'),CAL=WB.querySelector('.cal'),CV=WB.querySelector('canvas'),cx=CV.getContext('2d'),CA=155*Math.PI/180,rnd=(a,b)=>a+Math.random()*(b-a);
+let wScroll=0,wx=0,wv=0,wy=0,wyv=0,heat=0,wMd=null,wT=0,wBump=0,wRun=false,wLast=0,relT,PT=[],cvS=1;
+const SM=document.createElement('canvas');SM.width=SM.height=64;{const g=SM.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(232,226,216,1)');r.addColorStop(.5,'rgba(232,226,216,.4)');r.addColorStop(1,'rgba(232,226,216,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}
+function wApply(){WH[0].style.transform=WH[2].style.transform=`rotate(${(wScroll+wx).toFixed(2)}deg)`}
+function wSize(){const px=Math.min(1300,Math.round(WB.offsetWidth*1.5*Math.min(devicePixelRatio||1,1.5)));if(px&&CV.width!==px)CV.width=CV.height=px;cvS=CV.width/1500}
+function wStop(){wRun=false;wMd=null;PT.length=0;wv=wy=wyv=heat=0;HEAT.style.opacity=0;WB.style.removeProperty('--wy');CAL.style.transform='';cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,CV.width,CV.height)}
+function wMode(m){if(RM)return;wMd=m;wT=0;wBump=0;if(m==='freins'&&wv<520)wv=780;CAL.style.transform=m==='freins'?'rotate(155deg) translateX(-7px)':'';
+  if(!wRun){wRun=true;wLast=performance.now();wSize();requestAnimationFrame(wTick)}}
+function wTick(now){if(!wRun)return;const dt=Math.min(.05,(now-wLast)/1000)||.016;wLast=now;wT+=dt;
+  const r=C3.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){wStop();wApply();return}
+  let tv=0,k=1.5,sh=0,ht=0;
+  if(wMd==='freins'){k=2.3;ht=wv>70?1:0;const n=Math.min(7,wv/110);for(let i=0;i<n;i++){if(Math.random()>n-i&&n<1)break;const a=CA+.58+rnd(-.05,.05),rr=rnd(214,316),sp=rnd(380,900)*Math.min(1,wv/600),d=a+Math.PI/2+rnd(-.35,.3);
+      PT.push({t:0,x:500+rr*Math.cos(a),y:500+rr*Math.sin(a),vx:Math.cos(d)*sp,vy:Math.sin(d)*sp,l:0,m:rnd(.25,.7),g:rnd(140,225)|0})}}
+  else if(wMd==='pneus'){tv=1150;k=3.2;sh=1.6;PT.push({t:1,x:rnd(360,580),y:rnd(940,990),vx:rnd(-520,-120),vy:rnd(-230,-30),l:0,m:rnd(1.1,2.1),s:rnd(45,85),a:rnd(.06,.11)})}
+  else if(wMd==='susp'){tv=260;k=2;wBump-=dt;if(wBump<=0){wBump=.62;wyv-=mob()?170:290}}
+  else if(wMd==='diag'){k=3.4}
+  else if(wMd==='entretien'){tv=130;k=2;if(Math.random()<.5)PT.push({t:2,x:rnd(494,506),y:545,vx:rnd(-6,6),vy:rnd(40,120),l:0,m:1.1,s:rnd(5,8)})}
+  else if(wMd==='moteur'){const hi=wT%1<.55;tv=hi?1350:280;k=5.5;ht=.28;sh=wv/1350*2.2;if(hi&&Math.random()<.6)PT.push({t:1,x:rnd(420,560),y:rnd(940,985),vx:rnd(-200,-60),vy:rnd(-140,-30),l:0,m:rnd(.8,1.4),s:rnd(40,70),a:.07})}
+  wv+=(tv-wv)*(1-Math.exp(-k*dt));wx+=wv*dt;wyv+=(-190*wy-9*wyv)*dt;wy+=wyv*dt;heat+=(ht-heat)*(1-Math.exp(-(ht>heat?4.5:1.1)*dt));
+  wApply();HEAT.style.opacity=heat.toFixed(3);WB.style.setProperty('--wy',(wy+(sh?rnd(-sh,sh):0)).toFixed(1)+'px');
+  cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,CV.width,CV.height);cx.setTransform(cvS,0,0,cvS,250*cvS,250*cvS);
+  if(wMd==='diag'){const a=wT*2.7-Math.PI/2;cx.globalCompositeOperation='lighter';cx.fillStyle='#e83840';for(let i=0;i<20;i++){cx.globalAlpha=.15*(1-i/20);cx.beginPath();cx.moveTo(500,500);cx.arc(500,500,452,a-(i+1)*.05,a-i*.05);cx.fill()}
+    cx.globalAlpha=.9;cx.strokeStyle='#ff5a62';cx.lineWidth=3;cx.beginPath();cx.moveTo(500,500);cx.lineTo(500+452*Math.cos(a),500+452*Math.sin(a));cx.stroke();
+    cx.globalAlpha=.35+.3*Math.sin(wT*9);cx.lineWidth=5;cx.beginPath();cx.arc(500,500,356,0,7);cx.stroke()}
+  for(let i=PT.length-1;i>=0;i--){const p=PT[i];p.l+=dt;if(p.l>=p.m){PT.splice(i,1);continue}const q=p.l/p.m;
+    if(p.t===0){p.vy+=1150*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;cx.globalCompositeOperation='lighter';cx.globalAlpha=1-q*q;cx.strokeStyle=`rgb(255,${p.g},70)`;cx.lineWidth=3.2-2*q;cx.lineCap='round';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.vx*.035,p.y-p.vy*.035);cx.stroke()}
+    else if(p.t===1){p.vx*=1-1.2*dt;p.vy-=50*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.s+=95*dt;cx.globalCompositeOperation='source-over';cx.globalAlpha=p.a*Math.sin(Math.PI*Math.min(1,q*1.05));cx.drawImage(SM,p.x-p.s,p.y-p.s,p.s*2,p.s*2)}
+    else{p.vy+=1500*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;cx.globalCompositeOperation='source-over';cx.globalAlpha=1-q*q*q;cx.fillStyle='#e2a33c';cx.beginPath();cx.ellipse(p.x,p.y,p.s*.55,p.s*(1+p.vy/900),0,0,7);cx.fill()}}
+  cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+  if(!wMd&&Math.abs(wv)<3&&Math.abs(wy)<.3&&Math.abs(wyv)<3&&heat<.012&&!PT.length){wRun=false;HEAT.style.opacity=0;WB.style.removeProperty('--wy');return}
+  requestAnimationFrame(wTick)}
+if(!RM){const hov=matchMedia('(hover:hover)').matches;
+  document.querySelectorAll('.svc a').forEach(a=>{const m=a.dataset.book;
+    if(hov){a.addEventListener('mouseenter',()=>{clearTimeout(relT);wMode(m)});a.addEventListener('mouseleave',()=>wMode(null))}
+    else a.addEventListener('touchstart',()=>{clearTimeout(relT);wMode(m);relT=setTimeout(()=>wMode(null),1500)},{passive:true});
+    a.addEventListener('focus',()=>{clearTimeout(relT);wMode(m)});a.addEventListener('blur',()=>wMode(null))});
+  const wIn=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;wIn.disconnect();if(wMd)return;wv=860;wMode('freins');relT=setTimeout(()=>{if(wMd==='freins')wMode(null)},1500)},{threshold:.5});wIn.observe(C3)}
+
+/* ---- craintes : la réponse et les vrais avis ---- */
+const F={superflu:{t:['Ce qui doit','l’être.','Pas plus.'],r:[['Service impeccable, très bon prix, répare ce qui doit l’être, pas plus.','Yvon L.'],['Excellent mécanicien, prix raisonnable et ne fait pas de travaux non nécessaires. Ça fait 8 ans […] je n’ai jamais été déçue!','Jessyca H.'],['Super sympathique et honnête. Un vrai pro.','Jeremy C.']]},
+ pied:{t:['Votre auto','reste ici?','Prenez la nôtre.'],r:[['J’ai pu emprunter une voiture de courtoisie pour dépanner, merci pour tout!','Rébecca J.'],['Très satisfait de leur travail, rendez-vous rapide et auto de courtoisie.','Lionel B.'],['Voitures de courtoisie, professionnel, propre, grand et accueillant. Le chien de garage est toujours content de voir de nouveaux clients.','Dexter J.']]},
+ delai:{t:['« Rendez-vous','rapide. »','Ce sont eux qui le disent.'],r:[['Très satisfait de leur travail, rendez-vous rapide et auto de courtoisie.','Lionel B.'],['Le propriétaire a pris de son temps pour regarder ma voiture malgré son horaire chargé. Finalement il a pu me réparer, j’ai vraiment apprécié!','François G.'],['Merci beaucoup de nous avoir dépannés! Des anges gardiens sur notre route.','Elizabeth C.']]},
+ prix:{t:['« Très','bon prix. »','Ce sont eux qui le disent.'],r:[['Service impeccable, très bon prix, répare ce qui doit l’être, pas plus.','Yvon L.'],['Super service, professionnel, très bon prix! À conseiller pour Ste-Hélène et les environs.','Imperial F.'],['Travaille super bien, honnête sur les prix.','Trystan N.']]},
+ qui:{t:['Vous parlez','au proprio.','Pas à un comptoir.'],r:[['Très bon service courtois et honnête, son propriétaire Mathieu Laforce est super sympathique, je vous le recommande.','Serge P.'],['Super bon service, proprio très sympa qui connaît bien sa job! Je recommande à 100 %.','Na N.'],['Meilleur mécano pour vos autos! Attentif, propose des solutions et un survol général des prochains problèmes ou choses à changer pour prévenir.','Vincent L.']]}};
+const ANS=$('#ans'),PR=$('#proof'),CH=[...document.querySelectorAll('#chips button')];let fT;
+const CHW=$('#chips');
+function pick(b){if(b.getAttribute('aria-pressed')==='true')return;CH.forEach(x=>x.setAttribute('aria-pressed',x===b));const d=F[b.dataset.f];
+  ANS.classList.remove('go');PR.classList.add('sw');clearTimeout(fT);fT=setTimeout(()=>{
+    ANS.innerHTML=d.t.map((x,i)=>`<span class="ln${i===2?' r':''}" style="--i:${i}${i===2&&x.length>20?';font-size:.42em;line-height:1.35;letter-spacing:-.02em':i===2&&x.length>12?';font-size:.7em':''}"><i>${x}</i></span>`).join('');
+    PR.querySelectorAll('figure').forEach((f,i)=>{f.querySelector('blockquote').textContent='«\u00a0'+d.r[i][0]+'\u00a0»';f.querySelector('figcaption').textContent=d.r[i][1]+' · avis Google'});
+    void ANS.offsetWidth;ANS.classList.add('go');PR.classList.remove('sw')},RM?0:260)}
+CH.forEach((b,i)=>{b.onclick=()=>{if(b.getAttribute('aria-pressed')==='true'&&!RM){CHW.classList.remove('auto');void CHW.offsetWidth;CHW.classList.add('auto')}pick(b)};
+  b.addEventListener('animationend',e=>{if(e.animationName==='chp')pick(CH[(i+1)%CH.length])})});
+if(!RM){new IntersectionObserver(es=>{const e=es[es.length-1];if(e.isIntersecting&&e.intersectionRatio>=.55)CHW.classList.add('auto');else{CHW.classList.remove('auto');pick(CH[0])}},{threshold:[0,.55]}).observe($('#c2'));
+  if(matchMedia('(hover:hover)').matches)[CHW,PR].forEach(z=>{z.addEventListener('mouseenter',()=>CHW.classList.add('hold'));z.addEventListener('mouseleave',()=>CHW.classList.remove('hold'))})}
+
+/* ---- points de navigation ---- */
+const D=$('#dots');ALL.forEach(s=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span>${s.dataset.label}</span>`;b.setAttribute('aria-label',s.dataset.label);b.onclick=()=>goTo(s.id);D.appendChild(b)});
+
+/* ---- apparition + vidéos ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{const vs=e.target.querySelectorAll('.media video');
+  if(e.isIntersecting){e.target.classList.add('on');vs.forEach(v=>{if(!v.src)v.src=(mob()&&v.dataset.srcM)||v.dataset.src;const p=v.play();p&&p.catch(()=>{})})}else vs.forEach(v=>v.pause())}),{threshold:.18});
+ALL.forEach(s=>io.observe(s));
+
+/* ---- boucle de défilement ---- */
+let active=-1,ticking=false;const MB=$('#mbar');
+function frame(){ticking=false;const vh=innerHeight,y=scrollY,mid=y+vh*.5;let n=0;ALL.forEach((s,i)=>{if(s.offsetTop<=mid)n=i});
+  if(n!==active){active=n;const s=ALL[n];document.body.dataset.theme=s.dataset.theme==='light'?'light':'dark';miniL.textContent=s.dataset.label;[...D.children].forEach((b,i)=>{b.classList.toggle('on',i===n);b.toggleAttribute('aria-current',i===n)});if(s===B)initMap()}
+  document.body.classList.toggle('scrolled',y>40);
+  const cur=ALL[n],nx=ALL[n+1]||cur,f=nx===cur?0:clamp((mid-cur.offsetTop)/cur.offsetHeight),v=lerp(+cur.dataset.rpm,+nx.dataset.rpm,f);
+  MD.set(v);miniN.textContent=v.toFixed(1);
+  if(!sweeping&&y<HERO.offsetHeight){const hv=lerp(.8,3.2,clamp(y/HERO.offsetHeight));hSet(hv);rpmN.textContent=hv.toFixed(1)}
+  if(!trkW)trkW=TRK.scrollWidth/6;TRK.style.transform=`translate3d(${-((y*.6)%trkW)}px,0,0)`;
+  const wr=C3.getBoundingClientRect();if(wr.bottom>-200&&wr.top<vh+200){wScroll=(y-C3.offsetTop)*.16;wApply()}
+  if(!RM)document.querySelectorAll('.media[data-fx]').forEach(m=>{const sec=m.parentElement,r=sec.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;
+    const t=clamp((vh-r.top)/(vh*.95)),e=t*t*(3-2*t),k=1-e;let c='';
+    if(m.dataset.fx==='iris'){if(k>.001)c=`circle(${(e*Math.hypot(innerWidth/2,vh)*1.05).toFixed(0)}px at 50% 0)`}
+    else if(k>.001){const mx=mob()?7:13,my=mob()?9:17;c=`inset(${(k*my).toFixed(2)}% ${(k*mx).toFixed(2)}% ${(k*my).toFixed(2)}% ${(k*mx).toFixed(2)}% round ${(k*40).toFixed(1)}px)`}
+    m.style.clipPath=m.style.webkitClipPath=c;const inner=m.classList.contains('mos')?null:m.firstElementChild;
+    if(inner)inner.style.transform=`translateY(${(clamp(-r.top/vh)*10).toFixed(2)}%) scale(${(1.12-.12*e).toFixed(4)})`});
+  const atBook=B.getBoundingClientRect().top<vh*.6;MINI.classList.toggle('show',y>HERO.offsetHeight*.6&&!atBook);MB.classList.toggle('show',y>HERO.offsetHeight*.5&&!atBook)}
+const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{trkW=0;place();req()});
+
+/* ---- défilement retenu : un geste ne dépasse jamais le début de la section suivante ---- */
+let prog=false,progT;
+function goTo(id){prog=true;clearTimeout(progT);progT=setTimeout(()=>prog=false,1400);scrollTo({top:document.getElementById(id).offsetTop,behavior:RM?'auto':'smooth'})}
+const maxY=()=>document.documentElement.scrollHeight-innerHeight;
+function bounds(y){const T=ALL.map(s=>s.offsetTop);let lo=0,hi=maxY();for(const t of T){if(t<=y+2)lo=t;else{hi=Math.min(t,maxY());break}}
+  let up=lo;if(y-lo<3){up=0;for(const t of T)if(t<lo-2)up=t}return[up,hi]}
+let gT=0,gD=0,gLo=0,gHi=0,gDir=0,yT=scrollY;
+addEventListener('wheel',e=>{if(e.ctrlKey||e.target.closest('.leaflet-container'))return;const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);if(!d)return;e.preventDefault();
+  const now=performance.now(),dir=Math.sign(d),ad=Math.abs(d);if(now-gT>180||dir!==gDir||(ad>gD*1.6&&ad>10)||prog){prog=false;yT=scrollY;[gLo,gHi]=bounds(scrollY);gDir=dir}
+  gT=now;gD=ad;yT=Math.max(gLo,Math.min(gHi,yT+d));if(e.deltaMode===0&&ad<60)scrollTo(0,yT);else scrollTo({top:yT,behavior:'smooth'})},{passive:false});
+function hardStop(y){const h=document.documentElement;h.style.overflow='hidden';scrollTo(0,y);setTimeout(()=>{h.style.overflow=''},90)}
+let tOn=false,tEnd=0,tUp=0,tDn=0;
+addEventListener('touchstart',()=>{if(prog)return;tOn=true;[tUp,tDn]=bounds(scrollY)},{passive:true});
+addEventListener('touchend',()=>{tOn=false;tEnd=performance.now()},{passive:true});
+addEventListener('scroll',()=>{if(prog||!(tOn||performance.now()-tEnd<1600))return;if(scrollY>tDn+1){hardStop(tDn);tEnd=0}else if(scrollY<tUp-1){hardStop(tUp);tEnd=0}},{passive:true});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a||!a.dataset.go)return;e.preventDefault();if(a.dataset.book&&window.lfBook)lfBook.set(a.dataset.book);goTo(a.dataset.go)});
+
+/* ---- carte ---- */
+let map;function initMap(){if(map)return;if(!window.L)return setTimeout(initMap,400);
+  map=L.map('map',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false}).setView([45.7315101,-72.7282333],15);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; contributeurs OpenStreetMap',maxZoom:19}).addTo(map);
+  L.marker([45.7315101,-72.7282333],{icon:L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[22,22],iconAnchor:[11,11]}),title:'Laforce Mécanique'}).addTo(map);setTimeout(()=>map.invalidateSize(),200)}
+place();document.fonts&&document.fonts.ready.then(()=>{place();req()});
+if(location.hash&&document.getElementById(location.hash.slice(1)))scrollTo(0,document.getElementById(location.hash.slice(1)).offsetTop);
+frame();
+})();
+</script>
+</body>
+</html>
