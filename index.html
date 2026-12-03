@@ -273,6 +273,35 @@ body[data-theme=light] .dots{color:var(--ink)}
 }
 @media (max-height:760px) and (min-width:861px){#c1 h1{font-size:clamp(40px,5vw,78px)}.svc a{padding:11px 0}.ans{font-size:clamp(46px,7vw,120px)}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:0s!important;transition-delay:0s!important}}
+/* 2 déc. (soir) : avis plus évidents, gros titre plus petit — demande de Bryan */
+.ans{font-size:clamp(38px,5.2vw,96px);min-height:3.3em}
+.proof{margin-top:34px;gap:34px;max-width:min(1320px,calc(100% - 200px))}
+.proof figure{border-top-width:3px;padding-top:16px}
+.proof figure:before{content:"★★★★★";display:block;color:var(--red);font-size:17px;letter-spacing:3px;margin-bottom:10px}
+.proof blockquote{font:600 clamp(18px,1.55vw,25px)/1.38 var(--g);letter-spacing:-.01em}
+.proof figcaption{font-size:14.5px;font-weight:600;opacity:.8;margin-top:12px}
+@media (max-height:760px) and (min-width:861px){.ans{font-size:clamp(34px,4.4vw,72px)}.proof blockquote{font-size:clamp(16px,1.3vw,20px)}}
+@media (max-width:860px){.ans{font-size:clamp(27px,7.6vw,42px);min-height:3.45em}.chips{margin-bottom:18px}.proof{gap:16px;max-width:none;margin-top:14px}.rating b{font-size:32px}.proof blockquote{font-size:18px}.proof figure:before{font-size:15px;margin-bottom:8px}}
+/* 2 déc. (soir) : haut de la section confiance centré (question, choix, gros titre) — demande de Bryan; les avis restent alignés à gauche */
+#c2 .ask,#c2 .ans{text-align:center}
+#c2 .chips{justify-content:center}
+/* 2 déc. (soir) : un bouton d'action par section, lié au sujet — demande de Bryan */
+.scta{align-self:flex-start;margin-top:28px}
+.rating{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center}.rating .scta2{grid-column:1/-1;justify-self:start;margin-top:16px;gap:10px;padding:0 8px 0 18px}.rating .scta2 i{width:26px;height:26px}
+@media (max-width:860px){.scta{margin-top:20px;max-width:100%;white-space:normal;height:auto;min-height:54px;padding:10px 22px;line-height:1.2}.scta i{flex:none}.rating{grid-template-columns:auto auto 1fr}.rating .scta2{grid-column:auto;justify-self:end;margin:0;padding:0 6px 0 14px}}
+/* 2 déc. (soir) : heures d'ouverture jour par jour — demande de Bryan */
+.hrs{border-top:1px solid var(--bk-line);padding-top:14px}
+.hrs-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.hrs-s{font:700 12px var(--g);letter-spacing:.08em;text-transform:uppercase;padding-left:14px;position:relative}
+.hrs-s:before{content:"";position:absolute;left:0;top:50%;width:8px;height:2px;background:currentColor}
+.hrs-s.yes{color:#7fd08a}.hrs-s.no{color:var(--red)}
+.hrs ul{list-style:none;margin:0;padding:0;font-size:15px}
+.hrs li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--bk-line)}
+.hrs li:last-child{border-bottom:0}
+.hrs li b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hrs li.off{color:var(--bk-mut)}.hrs li.off b{font-weight:500}
+.hrs li.now span{font-weight:700}.hrs li.now{color:var(--cream)}
+.hrs li em{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-left:8px}
 </style>
 </head>
 <body data-theme="dark">
@@ -316,7 +345,7 @@ body[data-theme=light] .dots{color:var(--ink)}
   </div>
   <div class="strip">
     <div><span class="k">Avis Google</span><b><span class="stars">★★★★★</span> 4,9 · 58 avis</b></div>
-    <div><span class="k">Heures</span><b>Lun–ven 7 h 30–17 h 30</b></div>
+    <div><span class="k">Heures</span><b id="hsum">Lun–ven 7 h 30–17 h 30</b></div>
     <div><span class="k">Pendant les travaux</span><b>Auto de courtoisie</b></div>
     <div><span class="k">Adresse</span><b>844, rue Paul-Lussier</b></div>
   </div>
@@ -337,7 +366,7 @@ body[data-theme=light] .dots{color:var(--ink)}
     </div>
     <h2 class="ans go" id="ans" aria-live="polite"><span class="ln"><i>Vous parlez</i></span><span class="ln"><i>au proprio.</i></span><span class="ln r" style="font-size:.7em"><i>Pas à un comptoir.</i></span></h2>
     <div class="proof ln" id="proof">
-      <div class="rating"><b>4,9</b><span><span class="stars">★★★★★</span><br>58 avis Google</span></div>
+      <div class="rating"><b>4,9</b><span><span class="stars">★★★★★</span><br>58 avis Google</span><a class="btn sm scta2" href="#c8" data-go="c8">Prendre rendez-vous <i>→</i></a></div>
       <figure><blockquote>« Très bon service courtois et honnête, son propriétaire Mathieu Laforce est super sympathique, je vous le recommande. »</blockquote><figcaption>Serge P. · avis Google</figcaption></figure>
       <figure><blockquote>« Super bon service, proprio très sympa qui connaît bien sa job! Je recommande à 100 %. »</blockquote><figcaption>Na N. · avis Google</figcaption></figure>
       <figure><blockquote>« Meilleur mécano pour vos autos! Attentif, propose des solutions et un survol général des prochains problèmes ou choses à changer pour prévenir. »</blockquote><figcaption>Vincent L. · avis Google</figcaption></figure>
@@ -369,9 +398,10 @@ body[data-theme=light] .dots{color:var(--ink)}
   <div class="veil"></div>
   <div class="in full">
     <span class="k ln" style="margin-bottom:20px">Mathieu Laforce · propriétaire et mécanicien</span>
-    <h2 class="h2"><span class="ln">Le proprio</span><span class="ln">est sous</span><span class="ln r">le capot.</span></h2>
+    <h2 class="h2"><span class="ln">C’est Mathieu</span><span class="ln">qui répare</span><span class="ln r">votre auto.</span></h2>
     <p class="lead ln" style="margin-top:24px">Pas de comptoir entre vous et celui qui répare. Mathieu regarde votre auto, vous dit franchement ce qu’il voit, puis il s’y met. Vous savez ce qui presse et ce qui peut attendre.</p>
     <div class="quote ln"><p>« Le propriétaire a pris de son temps pour regarder ma voiture malgré son horaire chargé. »</p><cite>François G., avis Google</cite></div>
+    <a class="btn scta ln" href="#c8" data-go="c8">Prendre rendez-vous avec Mathieu <i>→</i></a>
   </div>
 </section>
 
@@ -384,8 +414,9 @@ body[data-theme=light] .dots{color:var(--ink)}
   <div class="veil"></div><span class="src">Images d’ambiance</span>
   <div class="in full">
     <span class="k ln" style="margin-bottom:20px">De la vidange au gros travail</span>
-    <h2 class="h2" style="font-size:clamp(40px,6vw,108px)"><span class="ln">Savoir où serrer,</span><span class="ln">ça s’apprend</span><span class="ln r">dans le cambouis.</span></h2>
+    <h2 class="h2" style="font-size:clamp(40px,6vw,108px)"><span class="ln">On répare</span><span class="ln">votre auto</span><span class="ln r">comme la nôtre.</span></h2>
     <p class="lead ln" style="margin-top:24px">Votre auto est entre les mains de quelqu’un qui fait ça tous les jours, et qui vous en parle sans jargon.</p>
+    <a class="btn scta ln" href="#c8" data-go="c8">Faire voir mon auto <i>→</i></a>
   </div>
 </section>
 
@@ -399,6 +430,7 @@ body[data-theme=light] .dots{color:var(--ink)}
       <div class="rev ln"><p>« J’ai pu emprunter une voiture de courtoisie pour dépanner, merci pour tout! »</p><cite>Rébecca J., avis Google</cite></div>
       <div class="rev ln"><p>« Très satisfait de leur travail, rendez-vous rapide et auto de courtoisie. »</p><cite>Lionel B., avis Google</cite></div>
     </div>
+    <a class="btn scta ln" href="#c8" data-go="c8">Prendre rendez-vous sans rester à pied <i>→</i></a>
   </div>
 </section>
 
@@ -415,6 +447,7 @@ body[data-theme=light] .dots{color:var(--ink)}
     <span class="k ln" style="margin-bottom:18px">Sainte-Hélène-de-Bagot</span>
     <h2 class="h2"><span class="ln">844,</span><span class="ln">rue Paul-</span><span class="ln r">Lussier.</span></h2>
     <div class="quote ln"><p>« Excellent, propre, professionnel et tout est en ordre. »</p><cite>Robert D., avis Google</cite></div>
+    <a class="btn scta ln" href="#c8" data-go="c8">Prendre rendez-vous à l’atelier <i>→</i></a>
   </div>
 </section>
 
@@ -434,11 +467,11 @@ body[data-theme=light] .dots{color:var(--ink)}
       <div class="pad">
         <span class="k" style="color:var(--bk-mut)">Le garage</span>
         <dl><dt>Adresse</dt><dd>844, rue Paul-Lussier<br>Sainte-Hélène-de-Bagot (Québec) J0H 1M0</dd>
-        <dt>Téléphone</dt><dd><a href="tel:+14503812886">450 381-AUTO (2886)</a></dd>
-        <dt>Heures</dt><dd>Lundi au vendredi<br>7 h 30 à 17 h 30</dd></dl>
+        <dt>Téléphone</dt><dd><a href="tel:+14503812886">450 381-AUTO (2886)</a></dd></dl>
+        <div class="hrs"><div class="hrs-h"><span class="k" style="color:var(--bk-mut)">Heures d’ouverture</span><span class="hrs-s" id="open2"></span></div><ul id="hrs"></ul></div>
         <div class="acts"><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&destination=45.7315101,-72.7282333" target="_blank" rel="noopener">Itinéraire <i>→</i></a><a class="btn ol sm" href="tel:+14503812886">Appeler</a></div>
       </div>
-      <div class="foot"><span>© 2026 Laforce Mécanique · atelier membre Uni-Pro</span><a href="politique-confidentialite.html">Politique de confidentialité</a><span>Site : EMD Média</span></div>
+      <div class="foot"><span>© 2026 Laforce Mécanique · atelier membre Uni-Pro</span><a href="politique-confidentialite.html">Politique de confidentialité</a><span>Site : EMD Média</span><a href="gestion.html">Espace garage</a></div>
     </div>
   </div>
 </section>
@@ -449,12 +482,13 @@ body[data-theme=light] .dots{color:var(--ink)}
 <div class="mbar" id="mbar"><a class="btn ol" href="tel:+14503812886">Appeler</a><a class="btn" href="#c8" data-go="c8">Prendre rendez-vous</a></div>
 <script>
 window.LF_CONFIG={
-  note:'Démo · plages simulées',
+  note:'Démo',
   hours:['7:30','8:30','9:30','10:30','13:00','14:00','15:00','16:00'],
   services:[{id:'freins',n:'Freins',t:'Ça grince, ça vibre ou ça freine mal.',d:90},{id:'susp',n:'Suspension et direction',t:'Ça cogne dans les bosses, ça tire d’un côté.',d:90},{id:'pneus',n:'Pneus',t:'Pose, changement de saison, équilibrage.',d:45},{id:'diag',n:'Diagnostic',t:'Un voyant allumé ou un bruit bizarre.',d:60},{id:'entretien',n:'Entretien et vidange',t:'Changement d’huile, mise au point.',d:45},{id:'moteur',n:'Moteur et embrayage',t:'Surchauffe, embrayage, échappement.',d:120},{id:'autre',n:'Autre chose, ou pas certain',t:'Dites-le à Mathieu, il regarde avec vous.',d:60}]
 };
 </script>
-<script src="reservation.js"></script>
+<script src="lf-store.js?v=3"></script>
+<script src="reservation.js?v=4"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <script>
 (()=>{
@@ -478,11 +512,17 @@ function place(){if(mob()){HERO.style.removeProperty('--gw');return}
   HERO.style.setProperty('--gw',Math.max(340,Math.min(innerWidth*.94,1180,avail*1200/620))+'px')}
 (async()=>{if(RM){hSet(.8);return}ND.classList.add('sweep');hSet(0);await wait(500);hSet(8);countTo(rpmN,8,750);await wait(850);hSet(.8);countTo(rpmN,.8,800);await wait(850);ND.classList.remove('sweep');sweeping=false})();
 
-/* ---- ouvert / fermé (horaire régulier) ---- */
+/* ---- ouvert / fermé + heures d'ouverture (lues dans lf-store.js, modifiables dans l'espace garage) ---- */
 (()=>{const el=$('#open');try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
-  const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),m=(+p.hour%24)*60+ +p.minute,wk=d>=1&&d<=5;
-  if(wk&&m>=450&&m<1050)el.innerHTML='<b class="yes">Ouvert en ce moment</b> · jusqu’à 17 h 30';
-  else{const nx=wk&&m<450?'aujourd’hui':(d>=1&&d<=4)?'demain':'lundi';el.innerHTML=`<b class="no">Fermé en ce moment</b> · ouvre ${nx} à 7 h 30`}}catch(e){}})();
+  const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),m=(+p.hour%24)*60+ +p.minute,H=LF.hours(),J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],cap=x=>x[0].toUpperCase()+x.slice(1);
+  const j=H[d],on=j.o&&m>=LF.min(j.a)&&m<LF.min(j.f);
+  if(on)el.innerHTML=`<b class="yes">Ouvert en ce moment</b> · jusqu’à ${LF.fmt(j.f)}`;
+  else{let nx='',t='';if(j.o&&m<LF.min(j.a)){nx='aujourd’hui';t=j.a}else for(let i=1;i<=7;i++){const k=(d+i)%7;if(H[k].o){nx=i===1?'demain':J[k];t=H[k].a;break}}
+    el.innerHTML=`<b class="no">Fermé en ce moment</b>`+(nx?` · ouvre ${nx} à ${LF.fmt(t)}`:'')}
+  const o2=$('#open2');if(o2){o2.textContent=on?'Ouvert':'Fermé';o2.classList.add(on?'yes':'no')}
+  const ul=$('#hrs');if(ul)ul.innerHTML=[1,2,3,4,5,6,0].map(k=>`<li class="${H[k].o?'':'off'}${k===d?' now':''}"><span>${cap(J[k])}${k===d?' <em>aujourd’hui</em>':''}</span><b>${H[k].o?LF.fmt(H[k].a)+' – '+LF.fmt(H[k].f):'Fermé'}</b></li>`).join('');
+  const hs=$('#hsum');if(hs){const w=[1,2,3,4,5].map(k=>H[k]),same=w.every(x=>x.o&&x.a===w[0].a&&x.f===w[0].f);hs.textContent=same?`Lun–ven ${LF.fmt(w[0].a)}–${LF.fmt(w[0].f)}`:j.o?`Aujourd’hui ${LF.fmt(j.a)}–${LF.fmt(j.f)}`:'Fermé aujourd’hui'}
+}catch(e){}})();
 
 /* ---- bande des services ---- */
 const TRK=$('#trk'),W=['Freins','Pneus','Suspension','Diagnostic','Entretien','Moteur','Auto de courtoisie'];
@@ -636,7 +676,7 @@ function frame(){ticking=false;const vh=innerHeight,y=scrollY,mid=y+vh*.5;let n=
 const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
 addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{trkW=0;place();req()});
 
-/* ---- défilement retenu : un geste ne dépasse jamais le début de la section suivante ---- */
+/* ---- défilement légèrement ralenti au passage d'une section (2 déc., demande de Bryan : ne plus arrêter, juste ralentir un peu). Tactile : défilement natif, rien de retenu. ---- */
 let prog=false,progT;
 function goTo(id){prog=true;clearTimeout(progT);progT=setTimeout(()=>prog=false,1400);scrollTo({top:document.getElementById(id).offsetTop,behavior:RM?'auto':'smooth'})}
 const maxY=()=>document.documentElement.scrollHeight-innerHeight;
@@ -645,12 +685,7 @@ function bounds(y){const T=ALL.map(s=>s.offsetTop);let lo=0,hi=maxY();for(const 
 let gT=0,gD=0,gLo=0,gHi=0,gDir=0,yT=scrollY;
 addEventListener('wheel',e=>{if(e.ctrlKey||e.target.closest('.leaflet-container'))return;const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);if(!d)return;e.preventDefault();
   const now=performance.now(),dir=Math.sign(d),ad=Math.abs(d);if(now-gT>180||dir!==gDir||(ad>gD*1.6&&ad>10)||prog){prog=false;yT=scrollY;[gLo,gHi]=bounds(scrollY);gDir=dir}
-  gT=now;gD=ad;yT=Math.max(gLo,Math.min(gHi,yT+d));if(e.deltaMode===0&&ad<60)scrollTo(0,yT);else scrollTo({top:yT,behavior:'smooth'})},{passive:false});
-function hardStop(y){const h=document.documentElement;h.style.overflow='hidden';scrollTo(0,y);setTimeout(()=>{h.style.overflow=''},90)}
-let tOn=false,tEnd=0,tUp=0,tDn=0;
-addEventListener('touchstart',()=>{if(prog)return;tOn=true;[tUp,tDn]=bounds(scrollY)},{passive:true});
-addEventListener('touchend',()=>{tOn=false;tEnd=performance.now()},{passive:true});
-addEventListener('scroll',()=>{if(prog||!(tOn||performance.now()-tEnd<1600))return;if(scrollY>tDn+1){hardStop(tDn);tEnd=0}else if(scrollY<tUp-1){hardStop(tUp);tEnd=0}},{passive:true});
+  gT=now;gD=ad;{const K=.6;let n=yT+d;if(dir>0){if(yT>=gHi)n=yT+d*K;else if(n>gHi)n=gHi+(n-gHi)*K}else{if(yT<=gLo)n=yT+d*K;else if(n<gLo)n=gLo+(n-gLo)*K}yT=Math.max(0,Math.min(maxY(),n))}if(e.deltaMode===0&&ad<60)scrollTo(0,yT);else scrollTo({top:yT,behavior:'smooth'})},{passive:false});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a||!a.dataset.go)return;e.preventDefault();if(a.dataset.book&&window.lfBook)lfBook.set(a.dataset.book);goTo(a.dataset.go)});
 
 /* ---- carte ---- */

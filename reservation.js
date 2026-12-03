@@ -1,6 +1,6 @@
 /* Laforce Mécanique — module de réservation (maquette)
-   Démo locale : horaires provisoires (lun.–ven. 8 h–16 h, à confirmer avec Mathieu),
-   plages « occupées » simulées, aucune donnée envoyée. À brancher sur le vrai agenda à l'intégration. */
+   Démo locale : heures et rendez-vous lus dans lf-store.js (gardés dans ce navigateur, voir gestion.html),
+   aucune donnée envoyée. À brancher sur le vrai agenda à l'intégration. */
 (function(){
   const CFG=window.LF_CONFIG||{};
   const SERVICES=CFG.services||[
@@ -29,30 +29,30 @@
 .bk-grid{display:grid;grid-template-columns:1.15fr 1fr}
 .bk-cal{padding:20px 22px;border-right:1px solid var(--bk-line)}
 .bk-mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.bk-mh b{font:700 18px var(--bk-font);text-transform:capitalize}
+.bk-mh b{font:700 22px var(--bk-font);text-transform:capitalize}
 .bk-nav{display:flex;gap:6px}
 .bk-nav button{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--bk-txt);box-shadow:inset 0 0 0 1.5px var(--bk-line);cursor:pointer;font-size:15px;transition:all .2s}
 .bk-nav button:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--bk-acc);color:var(--bk-acc)}
 .bk-nav button:disabled{opacity:.3;cursor:default}
 .bk-wd,.bk-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.bk-wd span{font:500 10px var(--bk-mono,monospace);text-transform:uppercase;color:var(--bk-mut);text-align:center;padding:6px 0}
-.bk-d{aspect-ratio:1;border:0;border-radius:12px;background:transparent;color:var(--bk-txt);font:600 15px var(--bk-font);cursor:pointer;position:relative;transition:all .2s}
-.bk-d:hover:not(:disabled){background:var(--bk-hover,rgba(255,255,255,.06))}
-.bk-d:disabled{color:var(--bk-mut);opacity:.35;cursor:default}
-.bk-d.av:after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--bk-acc)}
-.bk-d.today{box-shadow:inset 0 0 0 1.5px var(--bk-line)}
-.bk-d.on{background:var(--bk-acc);color:var(--bk-acc-ink)}
-.bk-d.on:after{background:var(--bk-acc-ink)}
+.bk-wd span{font:700 13px var(--bk-mono,monospace);text-transform:uppercase;color:var(--bk-txt);opacity:.8;text-align:center;padding:6px 0}
+.bk-d{aspect-ratio:1;border:0;border-radius:10px;background:transparent;color:var(--bk-txt);font:700 19px var(--bk-font);cursor:pointer;position:relative;transition:background .2s,box-shadow .2s,transform .2s}
+.bk-d.av{background:var(--bk-txt);color:#121110;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.bk-d:hover:not(:disabled){background:var(--bk-acc);color:var(--bk-acc-ink);box-shadow:none;transform:translateY(-2px)}
+.bk-d:disabled{color:var(--bk-mut);opacity:.55;font-weight:500;font-size:16px;cursor:default}
+.bk-d.today:not(.av){box-shadow:inset 0 0 0 1.5px var(--bk-line)}
+.bk-d.av.today{box-shadow:inset 0 0 0 3px var(--bk-acc)}
+.bk-d.on{background:var(--bk-acc);color:var(--bk-acc-ink);box-shadow:none}
 .bk-slots{padding:20px 22px;display:flex;flex-direction:column}
 .bk-sl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .bk-s{height:46px;border-radius:12px;border:0;background:transparent;color:var(--bk-txt);box-shadow:inset 0 0 0 1.5px var(--bk-line);font:600 15px var(--bk-font);cursor:pointer;transition:all .2s}
 .bk-s:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--bk-acc);color:var(--bk-acc)}
 .bk-s:disabled{text-decoration:line-through;opacity:.35;cursor:default}
 .bk-s.on,.bk-s.on:hover:not(:disabled){background:var(--bk-acc);color:var(--bk-acc-ink);box-shadow:none}
-.bk-empty{color:var(--bk-mut);font-size:14px;line-height:1.5;padding:10px 0}
-.bk-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.bk-form label{display:flex;flex-direction:column;gap:6px;font:500 10.5px var(--bk-mono,monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--bk-mut)}
-.bk-form .full{grid-column:1/-1}
+.bk-empty{color:var(--bk-txt);opacity:.75;font-size:14.5px;line-height:1.5;padding:10px 0}
+.bk-form{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.bk-form label{display:flex;flex-direction:column;gap:7px;font:600 12.5px var(--bk-mono,monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--bk-txt)}
+.bk-form .full{grid-column:1/-1;min-height:0;justify-content:flex-start}
 .bk-form input{height:50px;border-radius:12px;border:1px solid var(--bk-line);background:var(--bk-field,transparent);color:var(--bk-txt);padding:0 14px;font:400 16px var(--bk-font);outline:none;transition:border-color .2s,box-shadow .2s}
 .bk-form input:focus{border-color:var(--bk-acc);box-shadow:0 0 0 4px var(--bk-ring,rgba(255,255,255,.08))}
 .bk-form input[aria-invalid=true]{border-color:#e5484d}
@@ -102,14 +102,16 @@
 
   const pad=n=>String(n).padStart(2,'0');
   const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-  const taken=(d,h)=>{let x=0;for(const c of key(d)+h)x=(x*31+c.charCodeAt(0))%997;return x%3===0};
-  const open=d=>{const w=d.getDay();return w>0&&w<6};
+  /* Plages prises et heures d'ouverture : lues dans les données partagées avec l'espace garage (lf-store.js). */
+  const taken=(d,h)=>window.LF?LF.taken(d,h):false;
+  const hrs=d=>window.LF?LF.slots(d):HOURS;
+  const open=d=>window.LF?LF.day(d).o:(d.getDay()>0&&d.getDay()<6);
 
   function mount(el){
     const today=new Date();today.setHours(0,0,0,0);
     const max=new Date(today);max.setDate(max.getDate()+60);
     const S={svc:null,view:new Date(today.getFullYear(),today.getMonth(),1),day:null,hour:null,done:false};
-    function avail(d){if(d<=today||d>max||!open(d))return false;return HOURS.some(h=>!taken(d,h))}
+    function avail(d){if(d<=today||d>max||!open(d))return false;return hrs(d).some(h=>!taken(d,h))}
     function render(){
       if(S.done)return renderOk();
       const reach=!S.svc?1:!S.day?2:!S.hour?3:4;if(!S.step||S.step>reach)S.step=reach;const step=S.step;
@@ -121,8 +123,8 @@
           days+=`<button type="button" class="bk-d${a?' av':''}${on?' on':''}${key(d)===key(today)?' today':''}" data-d="${i}" ${a?'':'disabled'} aria-label="${JL[d.getDay()]} ${i} ${MOIS[m]}${a?'':' — indisponible'}">${i}</button>`}
         const canPrev=S.view>new Date(today.getFullYear(),today.getMonth(),1),canNext=new Date(y,m+1,1)<=max;
         body=`<div class="bk-q">Quel jour vous arrange?</div><div class="bk-calw"><div class="bk-mh"><b>${MOIS[m]} ${y}</b><div class="bk-nav"><button type="button" data-nav="-1" ${canPrev?'':'disabled'} aria-label="Mois précédent">←</button><button type="button" data-nav="1" ${canNext?'':'disabled'} aria-label="Mois suivant">→</button></div></div>
-          <div class="bk-wd">${['D','L','M','M','J','V','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="bk-days">${days}</div><p class="bk-empty">Les points indiquent les journées avec des places.</p></div>`}
-      else if(step===3)body=`<div class="bk-q">À quelle heure, ${JL[S.day.getDay()]} ${S.day.getDate()} ${MOIS[S.day.getMonth()]}?</div><div class="bk-sl wide">`+HOURS.map(h=>`<button type="button" class="bk-s${S.hour===h?' on':''}" data-h="${h}" ${taken(S.day,h)?'disabled aria-label="'+h+' — pris"':''}>${h.replace(':',' h ')}</button>`).join('')+'</div>';
+          <div class="bk-wd">${['D','L','M','M','J','V','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="bk-days">${days}</div><p class="bk-empty">Les journées en blanc ont des places.</p></div>`}
+      else if(step===3)body=`<div class="bk-q">À quelle heure, ${JL[S.day.getDay()]} ${S.day.getDate()} ${MOIS[S.day.getMonth()]}?</div><div class="bk-sl wide">`+hrs(S.day).map(h=>`<button type="button" class="bk-s${S.hour===h?' on':''}" data-h="${h}" ${taken(S.day,h)?'disabled aria-label="'+h+' — pris"':''}>${h.replace(':',' h ')}</button>`).join('')+'</div>';
       else body=`<div class="bk-q">Comment on vous rejoint?</div><form class="bk-form" novalidate>
           <label>Nom<input name="nom" autocomplete="name" placeholder="Votre nom" required value="${S.fNom||''}"></label>
           <label>Téléphone<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="450 555-0123" required value="${S.fTel||''}"></label>
@@ -147,7 +149,9 @@
       if(fm)fm.addEventListener('input',()=>fire(okF()?4:3));
       const go=el.querySelector('[data-go]');if(go)go.onclick=()=>{
         let ok=true;['nom','tel','veh'].forEach(n=>{const i=fm.elements[n];const bad=n==='tel'?i.value.replace(/\D/g,'').length<10:n==='veh'?i.value.trim().length<3:!i.value.trim();i.setAttribute('aria-invalid',bad);if(bad&&ok){i.focus();ok=false}});
-        if(!ok)return;keep();S.nom=fm.elements.nom.value.trim();S.done=true;render()};
+        if(!ok)return;keep();S.nom=fm.elements.nom.value.trim();
+        if(window.LF){if(LF.taken(S.day,S.hour)){S.hour=null;S.step=3;render();return}const sv0=SERVICES.find(x=>x.id===S.svc);LF.add({date:LF.key(S.day),h:S.hour,svc:sv0?sv0.n:S.svc,nom:S.nom,tel:S.fTel.trim(),veh:S.fVeh.trim(),source:'site'})}
+        S.done=true;render()};
     }
     function renderOk(){
       const sv=SERVICES.find(s=>s.id===S.svc),[hh,mm]=S.hour.split(':').map(Number);

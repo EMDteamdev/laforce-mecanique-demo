@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace garage | Laforce Mécanique</title>
+<meta name="theme-color" content="#121110">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Familjen+Grotesk:wght@400;500;600;700&family=Ultra&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121110;--ink2:#1b1917;--ink3:#24211e;--red:#e83840;--red2:#c4242c;--wine:#882a30;--cream:#fff6ef;--mut:#a8a195;--line:rgba(255,246,239,.14);--ok:#7fd08a;
+--u:'Unbounded',sans-serif;--g:'Familjen Grotesk',system-ui,sans-serif;--w:'Ultra',Georgia,serif;--out:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);font-family:var(--g);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{color:var(--cream);min-height:100vh;font-size:16px;line-height:1.4}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+
+.hero{position:relative;overflow:hidden;border-bottom:4px solid var(--red);background:#0b0a09}
+.hero-bg{position:absolute;inset:-12px;background:url(media/facade.jpg) center 42%/cover;filter:blur(5px) saturate(.6) brightness(.42)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,10,9,.92) 0%,rgba(11,10,9,.55) 55%,rgba(11,10,9,.25) 100%)}
+.hero>*{position:relative;z-index:1}.hero>.hero-bg{position:absolute;z-index:0}
+.side{position:fixed;left:0;top:0;bottom:0;width:220px;z-index:5;background:#0b0a09;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:26px 16px 20px}
+.side .brand{flex-direction:column;align-items:flex-start;gap:12px;padding:0 8px 26px;border-bottom:1px solid var(--line)}
+.side .tabs{display:flex;flex-direction:column;gap:6px;padding:20px 0 0;flex:1}
+.side .tabs button,.side .site{display:flex;align-items:center;gap:12px;width:100%;height:54px;padding:0 14px;border:0;border-radius:0;background:transparent;box-shadow:none;border-left:4px solid transparent;font:700 16px var(--g);color:rgba(255,246,239,.72);cursor:pointer;text-align:left;transition:background .2s,color .2s,border-color .2s}
+.side .tabs button:hover,.side .site:hover{background:rgba(255,246,239,.07);color:var(--cream);box-shadow:none}
+.side .tabs button[aria-selected=true]{background:rgba(232,56,64,.16);color:var(--cream);border-left-color:var(--red);box-shadow:none}
+.side .tabs button b{margin-left:auto;min-width:26px;height:26px;padding:0 8px;border-radius:99px;background:var(--red);color:var(--cream);font:700 13px/26px var(--g);text-align:center}
+.side .site{border-top:1px solid var(--line);height:58px;font-weight:600;font-size:15px}
+.page{margin-left:220px;min-width:0}
+.hello{padding:22px clamp(16px,2vw,30px) 20px}
+.k{font:600 12px/1.3 var(--g);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,246,239,.75)}
+.hi{font:900 clamp(26px,3vw,40px)/1 var(--u);letter-spacing:-.05em;text-transform:uppercase;margin-top:10px}
+.hi span{color:var(--red)}
+.brand{display:flex;align-items:center;gap:14px}
+.wm{font:400 22px/.9 var(--w);letter-spacing:.06em;-webkit-text-stroke:1.2px var(--wine);paint-order:stroke fill;text-shadow:0 2px 0 var(--wine)}
+.wm small{display:block;font-size:10px;letter-spacing:.34em;margin-top:4px}
+.tag{font:600 10.5px var(--g);letter-spacing:.18em;text-transform:uppercase;padding:5px 8px;border:1.5px solid currentColor;opacity:.75;white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--red);color:var(--cream);font:700 15.5px var(--g);cursor:pointer;white-space:nowrap;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22);transition:transform .2s var(--out),background .2s,box-shadow .2s}
+.btn:hover{background:var(--red2);transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.ol{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,246,239,.45)}
+.btn.ol:hover{background:var(--cream);color:var(--ink);box-shadow:none}
+.btn.sm{height:42px;padding:0 16px;font-size:14.5px}
+.btn.txt{background:transparent;box-shadow:none;color:var(--mut);padding:0 10px}
+.btn.txt:hover{color:var(--cream);background:transparent;transform:none}
+.btn.danger{background:transparent;color:#ff8a8f;box-shadow:inset 0 0 0 1.5px rgba(232,56,64,.6)}
+.btn.danger:hover{background:var(--red);color:var(--cream)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+
+.demo{padding:10px clamp(16px,2vw,30px);background:var(--ink2);border-bottom:1px solid var(--line);font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.demo b{color:var(--cream);font-weight:600}
+.demo button{background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--cream);font-size:14px;padding:6px 0}
+
+
+main{padding:28px clamp(16px,2vw,30px) 80px}
+h1{font:900 clamp(26px,3.2vw,40px)/1 var(--u);letter-spacing:-.04em;text-transform:uppercase}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:22px}
+.sum{margin-top:10px;font-size:17px;color:var(--mut)}
+.sum b{color:var(--cream)}.sum .hot{color:var(--red);font-weight:700}
+
+.wk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+.wk h2{font:700 18px var(--g);margin-right:6px;min-width:230px}
+.nav{width:44px;height:44px;border-radius:50%;border:0;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;font-size:18px;transition:box-shadow .2s,background .2s}
+.nav:hover{box-shadow:inset 0 0 0 1.5px var(--cream)}
+
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;align-items:stretch}
+.day{background:var(--ink2);border:1px solid var(--line);min-height:min(56vh,460px);display:flex;flex-direction:column;min-width:0}
+.day.today{border-color:var(--red)}
+.day header{padding:16px 16px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.day header b{font:700 18px var(--g);text-transform:capitalize}
+.day header span{font-size:13px;color:var(--mut)}
+.day.today header b{color:var(--red)}
+.day .list{padding:12px;display:flex;flex-direction:column;gap:10px;flex:1}
+.day .none{padding:14px 6px;font-size:14px;color:var(--mut)}
+.day.closed{background:transparent}
+.day.closed.empty header{padding:16px 10px 14px}.day.closed.empty .list{padding:12px 10px}.day.closed.empty .none{display:none}.day.closed.empty header{border-bottom:0}.day.closed.empty header b{font-size:16px;color:var(--mut)}
+.rv{display:block;width:100%;text-align:left;border:0;background:var(--ink3);padding:14px 14px;cursor:pointer;border-left:4px solid var(--ok);transition:background .2s,transform .2s var(--out)}
+.rv:hover{background:#2e2a26;transform:translateY(-1px)}
+.rv.nouveau{border-left-color:var(--red)}
+.rv.annule{border-left-color:#5a554e;opacity:.55}
+.rv.annule .h,.rv.annule .n{text-decoration:line-through}
+.rv .h{font:700 18px var(--g);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px}
+.rv .h>span:first-child{white-space:nowrap}
+.rv .st{font:700 10.5px var(--g);letter-spacing:.1em;text-transform:uppercase;color:var(--ok);white-space:nowrap}
+.rv.nouveau .st{color:var(--red)}.rv.annule .st{color:var(--mut)}
+.rv .n,.rv .s{display:block}
+.rv .n{font-weight:600;margin-top:3px;overflow-wrap:anywhere}
+.rv .s{font-size:14px;color:var(--mut);margin-top:2px;overflow-wrap:anywhere}
+
+/* heures */
+.hint{color:var(--mut);max-width:620px;margin-top:10px;font-size:17px}
+.hours{margin-top:22px;max-width:720px;border-top:1px solid var(--line)}
+.hr{display:grid;grid-template-columns:130px 150px 1fr;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);min-height:70px}
+.hr .d{font:700 17px var(--g)}
+.sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;user-select:none}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{width:52px;height:30px;border-radius:99px;background:#3a3631;position:relative;transition:background .2s;flex:none}
+.sw i:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--cream);transition:transform .2s var(--out)}
+.sw input:checked+i{background:var(--red)}
+.sw input:checked+i:after{transform:translateX(22px)}
+.sw input:focus-visible+i{outline:2px solid var(--cream);outline-offset:3px}
+.tm{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tm span{color:var(--mut)}
+.tm.off{color:var(--mut)}
+input[type=time],input[type=date],input[type=text],input[type=tel],select{height:46px;padding:0 12px;background:rgba(0,0,0,.35);border:0;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:0;color:var(--cream);color-scheme:dark;font-size:16px;min-width:0}
+input:focus,select:focus{outline:0;box-shadow:inset 0 0 0 2px var(--red)}
+input[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--red)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px}
+.msg{font-weight:600;min-height:24px}
+.msg.ok{color:var(--ok)}.msg.err{color:#ff8a8f}
+
+/* fenêtres */
+dialog{margin:auto;border:1px solid var(--line);background:var(--ink2);color:var(--cream);padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+.dg{padding:22px 22px 20px}
+.dg h3{font:900 22px/1.1 var(--u);letter-spacing:-.03em;text-transform:uppercase;padding-right:44px}
+.dg .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:transparent;font-size:24px;cursor:pointer;color:var(--mut)}
+.dg .x:hover{color:var(--cream)}
+.dg dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:18px 0 4px;font-size:17px}
+.dg dt{color:var(--mut)}.dg dd{font-weight:600;overflow-wrap:anywhere}
+.dg dd a{text-decoration:underline}
+.dg .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.dg .row.sep{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+form.add{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+form.add label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mut);font-weight:600}
+form.add label.full{grid-column:1/-1}
+form.add input,form.add select{width:100%}
+
+@media (max-width:1180px){
+  .days{grid-template-columns:1fr!important}
+  .day{min-height:0}
+  .day.closed.empty{flex-direction:row;align-items:center}
+  .day header{flex-direction:row;justify-content:space-between;align-items:baseline;gap:8px}
+  .day.closed.empty header{border-bottom:0;flex:1}
+  .day.closed.empty .list{flex:none;padding:0 12px}
+  .day.closed.empty .none{padding:0;display:block}
+  .rv{display:grid;grid-template-columns:92px 1fr;gap:2px 12px;align-items:start}
+  .rv .h{grid-row:1/3;flex-direction:column;align-items:flex-start;gap:2px}
+}
+@media (max-width:640px){
+  .head .btn{width:100%}
+  .wk h2{min-width:0;flex-basis:100%;order:-1}
+  .hr{grid-template-columns:1fr auto;gap:8px 12px}
+  .hr .tm{grid-column:1/-1}
+  .hr .tm input{flex:1}
+  form.add{grid-template-columns:1fr}
+  .dg .row .btn{flex:1}
+}
+@media (max-width:860px){
+  .side{position:fixed;top:auto;left:0;right:0;bottom:0;width:auto;flex-direction:row;padding:0 0 env(safe-area-inset-bottom);border-right:0;border-top:1px solid var(--line)}
+  .side .brand{display:none}
+  .side .tabs{flex-direction:row;gap:0;padding:0;flex:1}
+  .side .tabs button,.side .site{flex:1;flex-direction:column;justify-content:center;gap:4px;height:64px;padding:0 4px;border-left:0;border-top:3px solid transparent;font-size:12.5px;text-align:center;position:relative}
+  .side .tabs button[aria-selected=true]{border-top-color:var(--red)}
+  .side .tabs button b{position:absolute;top:6px;left:50%;margin-left:8px;min-width:20px;height:20px;line-height:20px;font-size:11.5px;padding:0 5px}
+  .side .site{flex:0 0 28%;border-top:3px solid transparent}
+  .page{margin-left:0;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<aside class="side">
+  <a class="brand" href="gestion.html" aria-label="Laforce Mécanique, espace garage"><span class="wm">LAFORCE<small>MÉCANIQUE</small></span><span class="tag">Espace garage</span></a>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" id="t-rdv" aria-controls="p-rdv" aria-selected="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Rendez-vous</span><b id="nBadge" hidden></b></button>
+    <button type="button" role="tab" id="t-hrs" aria-controls="p-hrs" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Heures d’ouverture</span></button>
+  </nav>
+  <a class="site" href="index.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg><span>Voir le site</span></a>
+</aside>
+<div class="page">
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hello"><p class="k" id="hDate"></p><p class="hi">Bonjour <span>Mathieu.</span></p></div>
+</header>
+<div class="demo"><span><b>Démo.</b> Les rendez-vous et les heures restent dans ce navigateur. Rien n’est envoyé.</span><button type="button" id="exBtn" hidden>Retirer les exemples</button></div>
+
+
+<main>
+  <section id="p-rdv" role="tabpanel" aria-labelledby="t-rdv">
+    <div class="head">
+      <div><h1>Rendez-vous</h1><p class="sum" id="sum"></p></div>
+      <button type="button" class="btn" id="addBtn">Ajouter un rendez-vous</button>
+    </div>
+    <div class="wk">
+      <h2 id="wkT"></h2>
+      <button type="button" class="nav" id="prev" aria-label="Semaine précédente">←</button>
+      <button type="button" class="nav" id="next" aria-label="Semaine suivante">→</button>
+      <button type="button" class="btn ol sm" id="now">Cette semaine</button>
+    </div>
+    <div class="days" id="days"></div>
+  </section>
+
+  <section id="p-hrs" role="tabpanel" aria-labelledby="t-hrs" hidden>
+    <h1>Heures d’ouverture</h1>
+    <p class="hint">Ce que vous changez ici s’affiche sur le site et dans la prise de rendez-vous.</p>
+    <form id="hf" novalidate>
+      <div class="hours" id="hours"></div>
+      <div class="acts"><button type="submit" class="btn">Enregistrer</button><button type="button" class="btn txt" id="hReset">Remettre l’horaire habituel</button><span class="msg" id="hMsg" role="status"></span></div>
+    </form>
+  </section>
+</main>
+</div>
+
+<dialog id="dDet" aria-labelledby="dT"><div class="dg"><button type="button" class="x" data-close aria-label="Fermer">×</button><div id="dBody"></div></div></dialog>
+
+<dialog id="dAdd" aria-labelledby="aT"><div class="dg"><button type="button" class="x" data-close aria-label="Fermer">×</button>
+  <h3 id="aT">Ajouter un rendez-vous</h3>
+  <form class="add" id="af" novalidate>
+    <label>Date<input type="date" name="date" required></label>
+    <label>Heure<select name="h" required></select></label>
+    <label class="full">Service<select name="svc"></select></label>
+    <label class="full">Nom du client<input type="text" name="nom" autocomplete="off" required></label>
+    <label>Téléphone<input type="tel" name="tel" inputmode="tel" autocomplete="off"></label>
+    <label>Véhicule<input type="text" name="veh" autocomplete="off" placeholder="Ex. 2018 Honda Civic"></label>
+    <p class="msg err full" id="aMsg" role="alert" style="grid-column:1/-1"></p>
+    <div class="row full" style="grid-column:1/-1;margin-top:0"><button type="submit" class="btn" id="aGo">Ajouter</button><button type="button" class="btn txt" data-close>Annuler</button></div>
+  </form></div></dialog>
+
+<script src="lf-store.js?v=3"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const JL=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MO=['janv.','févr.','mars','avr.','mai','juin','juill.','août','sept.','oct.','nov.','déc.'];
+const SVC=['Freins','Suspension et direction','Pneus','Diagnostic','Entretien et vidange','Moteur et embrayage','Autre'];
+const JC=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+const ST={nouveau:'À confirmer',confirme:'Confirmé',annule:'Annulé'};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const monday=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const plus=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+let week=monday(today());
+
+/* ---------- exemples de démo (une seule fois, retirables) ---------- */
+function seed(){
+  if(localStorage.getItem('lf_ex_v1'))return;
+  try{localStorage.setItem('lf_ex_v1','1')}catch(e){return}
+  if(LF.rdv().length)return;
+  const ex=[[0,0,'Freins','Marie T.','450 555-0142','2019 Toyota RAV4','confirme'],[0,2,'Entretien et vidange','Luc B.','450 555-0177','2016 Ford F-150','nouveau'],
+            [1,1,'Pneus','Sophie G.','450 555-0119','2021 Honda CR-V','confirme'],[2,0,'Diagnostic','Pierre D.','450 555-0163','2014 Mazda 3','nouveau'],
+            [2,4,'Suspension et direction','Annie R.','450 555-0108','2017 Hyundai Elantra','confirme'],[3,3,'Entretien et vidange','Martin C.','450 555-0191','2020 Kia Sorento','confirme']];
+  let d=today(),n=-1,last=null;const days=[];
+  for(let i=0;i<14&&days.length<4;i++){const x=plus(d,i);if(LF.slots(x).length)days.push(x)}
+  ex.forEach(([di,si,svc,nom,tel,veh,statut])=>{const x=days[di];if(!x)return;const sl=LF.slots(x),h=sl[Math.min(si,sl.length-1)];
+    if(!LF.taken(x,h))LF.add({date:LF.key(x),h,svc,nom:nom+' (exemple)',tel,veh,statut,ex:true,source:'exemple'})});
+}
+function exState(){$('#exBtn').hidden=!LF.rdv().some(r=>r.ex)}
+$('#exBtn').onclick=()=>{LF.rdv().filter(r=>r.ex).forEach(r=>LF.remove(r.id));render()};
+
+/* ---------- semaine ---------- */
+function render(){
+  const all=LF.rdv(),t=today(),tk=LF.key(t),end=plus(week,6);
+  $('#wkT').textContent=`Semaine du ${week.getDate()} ${MO[week.getMonth()]} au ${end.getDate()} ${MO[end.getMonth()]}`;
+  const nT=all.filter(r=>r.date===tk&&r.statut!=='annule').length,nC=all.filter(r=>r.statut==='nouveau'&&r.date>=tk).length;
+  $('#sum').innerHTML=`Aujourd’hui : <b>${nT} rendez-vous</b>`+(nC?` · <span class="hot">${nC} à confirmer</span>`:' · rien à confirmer');
+  let h='';
+  for(let i=0;i<7;i++){const d=plus(week,i),k=LF.key(d),open=LF.day(d).o,l=all.filter(r=>r.date===k).sort((a,b)=>LF.min(a.h)-LF.min(b.h));
+    h+=`<div class="day${k===tk?' today':''}${open?'':' closed'}${l.length?'':' empty'}"><header><b>${(open||l.length)?JL[d.getDay()]:JC[d.getDay()]} ${d.getDate()}</b><span>${k===tk?'aujourd’hui':open?LF.fmt(LF.day(d).a)+' – '+LF.fmt(LF.day(d).f):'fermé'}</span></header><div class="list">`+
+      (l.length?l.map(r=>`<button type="button" class="rv ${esc(r.statut)}" data-id="${esc(r.id)}"><span class="h"><span>${LF.fmt(r.h)}</span><span class="st">${ST[r.statut]||''}</span></span><span class="n">${esc(r.nom)}</span><span class="s">${esc(r.svc)}${r.veh?' · '+esc(r.veh):''}</span></button>`).join('')
+        :`<p class="none">${open?'Aucun rendez-vous':'Fermé'}</p>`)+'</div></div>'}
+  $('#days').innerHTML=h;
+  $('#days').style.gridTemplateColumns=[0,1,2,3,4,5,6].map(i=>{const d=plus(week,i);return LF.day(d).o||all.some(r=>r.date===LF.key(d))?'minmax(0,1fr)':'minmax(0,.32fr)'}).join(' ');
+  const nb=$('#nBadge');nb.hidden=!nC;nb.textContent=nC;nb.setAttribute('aria-label',nC+' à confirmer');
+  $('#days').querySelectorAll('.rv').forEach(b=>b.onclick=()=>detail(b.dataset.id));
+  exState();
+}
+$('#prev').onclick=()=>{week=plus(week,-7);render()};
+$('#next').onclick=()=>{week=plus(week,7);render()};
+$('#now').onclick=()=>{week=monday(today());render()};
+
+/* ---------- détail ---------- */
+const dDet=$('#dDet'),dAdd=$('#dAdd');
+function detail(id){const r=LF.rdv().find(x=>x.id===id);if(!r)return;const d=parse(r.date),tel=(r.tel||'').replace(/\D/g,'');
+  $('#dBody').innerHTML=`<h3 id="dT">${esc(r.nom)}</h3>
+    <dl><dt>Quand</dt><dd>${cap(JL[d.getDay()])} ${d.getDate()} ${MO[d.getMonth()]}, ${LF.fmt(r.h)}</dd><dt>Service</dt><dd>${esc(r.svc)}</dd>
+    <dt>Véhicule</dt><dd>${r.veh?esc(r.veh):'Non précisé'}</dd><dt>Téléphone</dt><dd>${r.tel?`<a href="tel:${esc(tel)}">${esc(r.tel)}</a>`:'Non précisé'}</dd>
+    <dt>État</dt><dd>${ST[r.statut]||''}${r.source==='site'?' · pris sur le site':''}</dd></dl>
+    <div class="row">${r.statut==='nouveau'?'<button type="button" class="btn" data-a="confirme">Confirmer</button>':''}${r.statut==='annule'?'<button type="button" class="btn" data-a="confirme">Rétablir</button>':'<button type="button" class="btn ol" data-a="annule">Annuler le rendez-vous</button>'}</div>
+    <div class="row sep"><button type="button" class="btn txt" data-del>Supprimer</button></div>`;
+  $('#dBody').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.a==='confirme'&&r.statut==='annule'&&LF.taken(d,r.h)){b.disabled=true;b.textContent='Plage déjà reprise';return}
+    LF.update(id,{statut:b.dataset.a});dDet.close();render()});
+  const del=$('#dBody').querySelector('[data-del]');del.onclick=()=>{if(del.dataset.sure){LF.remove(id);dDet.close();render()}else{del.dataset.sure=1;del.className='btn danger';del.textContent='Oui, supprimer pour de bon'}};
+  dDet.showModal()}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+[dDet,dAdd].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+
+/* ---------- ajout ---------- */
+const af=$('#af');
+af.elements.svc.innerHTML=SVC.map(s=>`<option>${s}</option>`).join('');
+function fillH(){const v=af.elements.date.value,sel=af.elements.h,msg=$('#aMsg');msg.textContent='';
+  if(!v){sel.innerHTML='';return}
+  const d=parse(v),sl=LF.slots(d).filter(h=>!LF.taken(d,h));
+  sel.innerHTML=sl.map(h=>`<option value="${h}">${LF.fmt(h)}</option>`).join('');
+  $('#aGo').disabled=!sl.length;
+  if(!sl.length)msg.textContent=LF.day(d).o?'Toutes les plages de cette journée sont prises.':'Le garage est fermé cette journée-là.'}
+af.elements.date.onchange=fillH;
+$('#addBtn').onclick=()=>{af.reset();[...af.elements].forEach(e=>e.removeAttribute&&e.removeAttribute('aria-invalid'));
+  let d=today();const w0=LF.key(week),w6=LF.key(plus(week,6));if(LF.key(d)<w0||LF.key(d)>w6)d=new Date(week);
+  for(let i=0;i<14;i++){const x=plus(d,i);if(LF.slots(x).some(h=>!LF.taken(x,h))){d=x;break}}
+  af.elements.date.value=LF.key(d);fillH();dAdd.showModal();af.elements.nom.focus()};
+let busy=false;
+af.onsubmit=e=>{e.preventDefault();if(busy)return;const f=af.elements,nom=f.nom.value.trim();
+  f.nom.setAttribute('aria-invalid',!nom);if(!nom){f.nom.focus();$('#aMsg').textContent='Écrivez le nom du client.';return}
+  if(!f.date.value||!f.h.value)return;const d=parse(f.date.value);
+  if(LF.taken(d,f.h.value)){fillH();$('#aMsg').textContent='Cette plage vient d’être prise. Choisissez-en une autre.';return}
+  busy=true;const ok=LF.add({date:f.date.value,h:f.h.value,svc:f.svc.value,nom,tel:f.tel.value.trim(),veh:f.veh.value.trim(),statut:'confirme',source:'garage'});busy=false;
+  if(!ok){$('#aMsg').textContent='Impossible d’enregistrer dans ce navigateur.';return}
+  week=monday(d);dAdd.close();render()};
+
+/* ---------- heures ---------- */
+const ORD=[1,2,3,4,5,6,0];
+function hRender(H){$('#hours').innerHTML=ORD.map(k=>`<div class="hr" data-k="${k}"><span class="d">${cap(JL[k])}</span>
+  <label class="sw"><input type="checkbox" name="o${k}" ${H[k].o?'checked':''}><i></i><span>${H[k].o?'Ouvert':'Fermé'}</span></label>
+  <div class="tm${H[k].o?'':' off'}"><span>de</span><input type="time" name="a${k}" value="${H[k].a}" step="900" aria-label="${cap(JL[k])}, ouverture" ${H[k].o?'':'disabled'}><span>à</span><input type="time" name="f${k}" value="${H[k].f}" step="900" aria-label="${cap(JL[k])}, fermeture" ${H[k].o?'':'disabled'}></div></div>`).join('');
+  $('#hours').querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{const r=c.closest('.hr');r.querySelector('.sw span').textContent=c.checked?'Ouvert':'Fermé';r.querySelector('.tm').classList.toggle('off',!c.checked);r.querySelectorAll('input[type=time]').forEach(i=>i.disabled=!c.checked);hMsg('')});
+  $('#hours').querySelectorAll('input[type=time]').forEach(i=>i.oninput=()=>{i.removeAttribute('aria-invalid');hMsg('')})}
+function hMsg(t,c){const m=$('#hMsg');m.textContent=t;m.className='msg'+(c?' '+c:'')}
+$('#hf').onsubmit=e=>{e.preventDefault();const f=e.target.elements,H={};let bad=null;
+  ORD.forEach(k=>{const o=f['o'+k].checked,a=f['a'+k].value,fi=f['f'+k].value;H[k]={o,a:a||LF.DEF[k].a,f:fi||LF.DEF[k].f};
+    const inv=o&&(!a||!fi||LF.min(fi)<=LF.min(a));f['f'+k].setAttribute('aria-invalid',inv);if(inv&&!bad)bad=k});
+  if(bad!=null){hMsg(`${cap(JL[bad])} : la fermeture doit être après l’ouverture.`,'err');f['f'+bad].focus();return}
+  if(LF.setHours(H)){hMsg('Enregistré. Le site affiche les nouvelles heures.','ok');render()}else hMsg('Impossible d’enregistrer dans ce navigateur.','err')};
+$('#hReset').onclick=()=>{hRender(LF.DEF);hMsg('Horaire habituel remis. Cliquez sur Enregistrer pour l’appliquer.')};
+
+/* ---------- onglets ---------- */
+const tabs=[['#t-rdv','#p-rdv'],['#t-hrs','#p-hrs']];
+function show(i){tabs.forEach(([t,p],j)=>{$(t).setAttribute('aria-selected',i===j);$(p).hidden=i!==j});if(i===1){hRender(LF.hours());hMsg('')}else render();try{history.replaceState(null,'',i?'#heures':'#rendez-vous')}catch(e){}}
+tabs.forEach(([t],i)=>$(t).onclick=()=>show(i));
+
+{const d=new Date();$('#hDate').textContent=cap(JL[d.getDay()])+' '+d.getDate()+' '+['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][d.getMonth()]+' '+d.getFullYear()}
+seed();show(location.hash==='#heures'?1:0);
+})();
+</script>
+</body>
+</html>
